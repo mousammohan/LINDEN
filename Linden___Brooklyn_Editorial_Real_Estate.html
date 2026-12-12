@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Linden — Brooklyn Editorial Real Estate</title>
+
+  <!-- Editorial & Geometric Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            surface: '#F2ECE4',
+            surfaceAlt: '#FFFFFF',
+            stoneLight: '#E7DFD5',
+            blush: '#ECCAB8',
+            blushSoft: '#F9EFE9',
+            sage: '#89A894',
+            sageSoft: '#ECF3EE',
+            lavender: '#C9C0DC',
+            lavenderSoft: '#F3F0F8',
+            butterSoft: '#F8F2E2',
+            ink: '#1A1816',
+            charcoal: '#4A453F',
+            muted: '#7B746B',
+            bronze: '#B5765B',
+          },
+          fontFamily: {
+            manrope: ['Manrope', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-surface: #F2ECE4;
+      --bg-surface-alt: #FFFFFF;
+      --text-ink: #1A1816;
+      --text-muted: #7B746B;
+      --accent-bronze: #B5765B;
+      --accent-blush: #ECCAB8;
+      --accent-sage: #89A894;
+      --hairline: rgba(26, 24, 22, 0.1);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Manrope', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Hairline Dividers */
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline { border: 1px solid var(--hairline); }
+
+    /* Hide scrollbars cleanly for horizontal rails */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Floating Header Frost */
+    #site-header {
+      background: rgba(250, 247, 242, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(26, 24, 22, 0.06);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    #site-header.scrolled {
+      background: rgba(250, 247, 242, 0.94);
+      border-bottom-color: rgba(26, 24, 22, 0.1);
+      box-shadow: 0 10px 30px rgba(42, 34, 26, 0.06);
+    }
+
+    /* Animated Rowhouse Brand Mark */
+    .logo-mark rect, .logo-mark path {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+      transform-origin: bottom center;
+    }
+    .brand-link:hover .logo-mark .house-1 { transform: translateY(-1.5px); }
+    .brand-link:hover .logo-mark .house-2 { transform: translateY(-2.5px); }
+    .brand-link:hover .logo-mark .house-3 { transform: translateY(-1.5px); }
+
+    /* Mobile Hamburger Morph */
+    .menu-line {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transform-origin: center;
+    }
+    .menu-open .menu-line-top { transform: translateY(3.5px) rotate(45deg); }
+    .menu-open .menu-line-bottom { transform: translateY(-3.5px) rotate(-45deg); }
+
+    /* Full-Screen Mobile Menu Transitions */
+    #mobile-menu {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #mobile-menu .mobile-nav-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mobile-menu.open .mobile-nav-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Desktop Neighborhood Dropdown */
+    .nav-dropdown {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-dropdown.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Mobile 3:4 Coverflow Carousel */
+    #hero-carousel-stage {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+    }
+    .coverflow-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #F2ECE4;
+      border: 1px solid rgba(26, 24, 22, 0.08);
+      box-shadow: 0 18px 40px rgba(45, 36, 28, 0.14);
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .coverflow-card.is-animating {
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
+    }
+    .coverflow-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Desktop Hero Clip-Path Reveal */
+    .hero-clip {
+      clip-path: inset(12% 0 0 0 round 22px);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-clip.revealed {
+      clip-path: inset(0 0 0 0 round 22px);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stats Visual Entrance Animations */
+    .stat-house,
+    .stat-stamp {
+      opacity: 0;
+      transform: translateY(8px) scale(0.45);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.54s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stat-card.in-view .stat-house,
+    .stat-card.in-view .stat-stamp {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .stat-house:hover {
+      transform: translateY(-2px) scale(1.22) !important;
+      transition-delay: 0ms !important;
+    }
+    .stat-dot {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stat-card.in-view .stat-dot {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .stat-bar {
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stat-card.in-view .stat-bar {
+      transform: scaleY(1);
+    }
+
+    /* Desktop Ledger Custom Cursor Pill */
+    #ledger-cursor-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.88);
+      transition: opacity 0.2s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ledger-cursor-pill.active {
+      opacity: 1;
+    }
+
+    /* Segmented Controls & Filter Popover */
+    .seg-track {
+      position: relative;
+      background: #F1EDE7;
+      border: 1px solid rgba(26, 24, 22, 0.06);
+      padding: 4px;
+      border-radius: 9999px;
+      isolation: isolate;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(26, 24, 22, 0.08), 0 1px 2px rgba(26, 24, 22, 0.04);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .seg-track.is-sold .seg-thumb {
+      transform: translate3d(100%, 0, 0);
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border-radius: 9999px;
+      background: transparent;
+      transition: color 0.18s ease, transform 0.14s ease;
+      color: #6E6860;
+    }
+    .seg-btn:active {
+      transform: scale(0.98);
+    }
+    .seg-btn.active {
+      color: #1A1816;
+    }
+    .catalog-card-enter {
+      animation: catalogCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes catalogCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seg-thumb {
+        transition: none;
+      }
+      .catalog-card-enter {
+        animation: none;
+      }
+    }
+
+    .filter-popover {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Full-Page Views & Modal Transitions */
+    .overlay-view {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-view.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Hand-Slidable 1:1 Lightbox Track */
+    #lightbox-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    #lightbox-track.is-animating {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox-slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lightbox-slide img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    /* Soft Pastel Form Inputs */
+    .pastel-input {
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 24, 22, 0.12);
+      color: #1A1816;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .pastel-input::placeholder {
+      color: #9A938A;
+    }
+    .pastel-input:focus {
+      outline: none;
+      border-color: #B5765B;
+      box-shadow: 0 0 0 3px rgba(236, 202, 184, 0.45);
+    }
+
+    /* Storytelling Ink Highlight */
+    .story-highlight {
+      color: #9A938A;
+      transition: color 0.7s ease;
+    }
+    .story-highlight.lit {
+      color: #1A1816;
+    }
+
+    /* Apple-Inspired Minimalist Property Details 2x2 Cards */
+    .prop-details-surface {
+      background-color: #F5F5F3;
+      border-radius: 24px;
+    }
+    @media (min-width: 640px) {
+      .prop-details-surface {
+        border-radius: 28px;
+      }
+    }
+    .prop-detail-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAEAE7;
+      border-radius: 18px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: propDetailFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms ease;
+    }
+    @media (min-width: 640px) {
+      .prop-detail-card {
+        border-radius: 22px;
+      }
+    }
+    .prop-detail-card:hover {
+      transform: translateY(-2.5px);
+      border-color: #D2D2CC;
+    }
+    .prop-detail-icon {
+      width: 15px;
+      height: 15px;
+      color: #8A8A86;
+      flex-shrink: 0;
+      transition: color 250ms ease;
+    }
+    @media (min-width: 640px) {
+      .prop-detail-icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    .prop-detail-card:hover .prop-detail-icon {
+      color: #171717;
+    }
+    @keyframes propDetailFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .prop-detail-card {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: border-color 250ms ease;
+      }
+      .prop-detail-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-blush/70 selection:text-ink">
+
+  <!-- Top Reading Progress Hairline -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-bronze z-[95] transition-[width] duration-75 ease-out" style="width: 0%;"></div>
+
+  <!-- Desktop Ledger Custom Hover Pill -->
+  <div id="ledger-cursor-pill" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ink text-white text-[12px] font-semibold tracking-tight shadow-xl">
+    <span>View Home</span>
+    <span aria-hidden="true">↗</span>
+  </div>
+
+  <!-- =========================================================
+       FLOATING HEADER (z-[75] so it stays above mobile menu z-[70])
+  ========================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-[75]">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-[68px] sm:h-[74px] flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#top" id="brand-home-btn" class="brand-link flex items-center gap-2.5 group focus:outline-none">
+        <svg class="logo-mark w-8 h-7 text-ink" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="house-1">
+            <rect x="2" y="10" width="9.5" height="16" rx="1.2" />
+            <line x1="5" y1="14" x2="5" y2="16" />
+            <line x1="8.5" y1="14" x2="8.5" y2="16" />
+            <line x1="5" y1="19.5" x2="5" y2="21.5" />
+            <line x1="8.5" y1="19.5" x2="8.5" y2="21.5" />
+          </g>
+          <g class="house-2">
+            <rect x="13" y="4" width="10" height="22" rx="1.2" />
+            <line x1="16" y1="8.5" x2="16" y2="10.5" />
+            <line x1="20" y1="8.5" x2="20" y2="10.5" />
+            <line x1="16" y1="14" x2="16" y2="16" />
+            <line x1="20" y1="14" x2="20" y2="16" />
+            <line x1="18" y1="21" x2="18" y2="26" />
+          </g>
+          <g class="house-3">
+            <rect x="24.5" y="9" width="9.5" height="17" rx="1.2" />
+            <line x1="27.5" y1="13" x2="27.5" y2="15" />
+            <line x1="31" y1="13" x2="31" y2="15" />
+            <line x1="27.5" y1="18.5" x2="27.5" y2="20.5" />
+            <line x1="31" y1="18.5" x2="31" y2="20.5" />
+          </g>
+        </svg>
+        <span class="font-manrope font-semibold text-[20px] tracking-[-0.03em] text-ink">Linden</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <button type="button" data-action="open-catalog" class="text-[14px] font-medium text-charcoal hover:text-ink transition-colors">
+          Homes
+        </button>
+
+        <!-- Neighborhoods Dropdown -->
+        <div class="relative" id="desktop-neighborhoods-wrap">
+          <button type="button" id="desktop-neighborhoods-btn" class="flex items-center gap-1.5 text-[14px] font-medium text-charcoal hover:text-ink transition-colors" aria-expanded="false">
+            <span>Neighborhoods</span>
+            <svg id="desktop-neighborhoods-chevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="desktop-neighborhoods-menu" class="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 rounded-[20px] bg-white border border-ink/10 p-2 shadow-[0_20px_50px_rgba(45,36,28,0.12)]">
+            <button type="button" data-neighborhood-guide="Park Slope" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-blushSoft transition-colors flex items-center justify-between group">
+              <div>
+                <div class="text-[14px] font-medium text-ink">Park Slope</div>
+                <div class="text-[12px] text-muted">Median $1.65M · 24 days</div>
+              </div>
+              <span class="text-bronze opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </button>
+            <button type="button" data-neighborhood-guide="Prospect Heights" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sageSoft transition-colors flex items-center justify-between group">
+              <div>
+                <div class="text-[14px] font-medium text-ink">Prospect Heights</div>
+                <div class="text-[12px] text-muted">Median $1.42M · 21 days</div>
+              </div>
+              <span class="text-bronze opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </button>
+            <button type="button" data-neighborhood-guide="Fort Greene" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-lavenderSoft transition-colors flex items-center justify-between group">
+              <div>
+                <div class="text-[14px] font-medium text-ink">Fort Greene</div>
+                <div class="text-[12px] text-muted">Median $1.58M · 19 days</div>
+              </div>
+              <span class="text-bronze opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" data-scroll-target="#valuation" class="text-[14px] font-medium text-charcoal hover:text-ink transition-colors">
+          Sell
+        </button>
+        <button type="button" data-action="open-about" class="text-[14px] font-medium text-charcoal hover:text-ink transition-colors">
+          About
+        </button>
+      </nav>
+
+      <!-- Desktop Right Actions -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="tel:+17185550192" class="w-10 h-10 rounded-full bg-blush/70 hover:bg-blush flex items-center justify-center text-ink transition-colors" aria-label="Call (718) 555-0192" title="(718) 555-0192">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+        <button type="button" data-action="open-enquiry" class="px-5 py-2.5 rounded-full bg-ink text-white text-[14px] font-semibold hover:bg-bronze transition-colors">
+          Book a viewing
+        </button>
+      </div>
+
+      <!-- Mobile Right Actions: Pastel Blush Phone + Icon-Only Circular Menu Toggle -->
+      <div class="flex lg:hidden items-center gap-2.5">
+        <a href="tel:+17185550192" class="w-11 h-11 rounded-full bg-blush/75 active:scale-95 flex items-center justify-center text-ink transition-transform" aria-label="Call (718) 555-0192">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+        <button type="button" id="mobile-menu-toggle" class="w-11 h-11 rounded-full bg-ink text-white active:scale-95 flex items-center justify-center transition-transform" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line class="menu-line menu-line-top" x1="5" y1="8.5" x2="19" y2="8.5" />
+            <line class="menu-line menu-line-bottom" x1="5" y1="15.5" x2="19" y2="15.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULL-SCREEN MOBILE MENU OVERLAY (Sits cleanly beneath header z-[75])
+  ========================================================== -->
+  <div id="mobile-menu" class="fixed inset-0 z-[70] bg-paper overflow-y-auto pt-[86px] pb-10 px-6 lg:hidden" aria-hidden="true">
+    <div class="min-h-full flex flex-col justify-between gap-8 max-w-md mx-auto">
+      <nav class="flex flex-col" aria-label="Mobile Navigation">
+        <button type="button" data-action="open-catalog" class="mobile-nav-item text-left py-5 hairline-b flex items-center justify-between group" style="transition-delay: 40ms;">
+          <span class="font-manrope font-semibold text-[32px] leading-none tracking-[-0.03em] text-ink group-active:text-bronze transition-colors">Homes</span>
+          <span id="mobile-menu-homes-count" class="font-manrope text-[15px] font-medium text-muted">5 for sale</span>
+        </button>
+        <button type="button" data-scroll-target="#neighborhoods" class="mobile-nav-item text-left py-5 hairline-b flex items-center justify-between group" style="transition-delay: 85ms;">
+          <span class="font-manrope font-semibold text-[32px] leading-none tracking-[-0.03em] text-ink group-active:text-bronze transition-colors">Neighborhoods</span>
+        </button>
+        <button type="button" data-scroll-target="#valuation" class="mobile-nav-item text-left py-5 hairline-b flex items-center justify-between group" style="transition-delay: 130ms;">
+          <span class="font-manrope font-semibold text-[32px] leading-none tracking-[-0.03em] text-ink group-active:text-bronze transition-colors">Sell</span>
+        </button>
+        <button type="button" data-action="open-about" class="mobile-nav-item text-left py-5 hairline-b flex items-center justify-between group" style="transition-delay: 175ms;">
+          <span class="font-manrope font-semibold text-[32px] leading-none tracking-[-0.03em] text-ink group-active:text-bronze transition-colors">About</span>
+        </button>
+        <button type="button" data-action="open-enquiry" class="mobile-nav-item text-left py-5 hairline-b flex items-center justify-between group" style="transition-delay: 220ms;">
+          <span class="font-manrope font-semibold text-[32px] leading-none tracking-[-0.03em] text-ink group-active:text-bronze transition-colors">Contact</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Call Card & Primary CTA matching reference -->
+      <div class="mobile-nav-item space-y-4 pt-2" style="transition-delay: 265ms;">
+        <a href="tel:+17185550192" class="flex items-center gap-4 rounded-[26px] bg-white border border-ink/8 px-5 py-4 shadow-[0_10px_28px_rgba(45,36,28,0.06)] active:scale-[0.99] transition-transform">
+          <span class="w-14 h-14 rounded-full bg-blush flex items-center justify-center text-ink shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+          <div>
+            <div class="text-[14px] text-muted">Call Clara</div>
+            <div class="font-manrope font-semibold text-[22px] tracking-[-0.025em] text-ink leading-tight mt-0.5">(718) 555-0192</div>
+          </div>
+        </a>
+
+        <button type="button" data-action="open-enquiry" class="w-full py-4 rounded-full bg-ink text-white font-manrope font-semibold text-[16px] hover:bg-bronze active:scale-[0.99] transition-all shadow-[0_12px_28px_rgba(26,24,22,0.16)]">
+          Book a viewing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN HOME PAGE
+  ========================================================== -->
+  <main id="top" class="pt-[74px]">
+
+    <!-- 1. HERO SECTION (Mobile 3:4 Spaced Coverflow + Desktop Editorial Split) -->
+    <section class="relative py-8 sm:py-12 lg:py-16">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+
+        <!-- MOBILE & TABLET HERO (< lg) -->
+        <div class="lg:hidden flex flex-col">
+          <h1 class="font-manrope font-semibold text-[40px] sm:text-[52px] leading-[1.03] tracking-[-0.035em] text-ink">
+            Brooklyn homes,<br />
+            <span class="font-serif italic font-normal text-bronze text-[44px] sm:text-[58px]">block by block.</span>
+          </h1>
+
+          <!-- Full-bleed 3:4 Spaced Coverflow Carousel -->
+          <div class="-mx-5 sm:-mx-8 mt-6">
+            <div id="hero-carousel-stage" aria-label="Featured Brooklyn Homes Carousel"></div>
+
+            <!-- Active Listing Caption -->
+            <div class="px-5 sm:px-8 text-center mt-2">
+              <button type="button" id="carousel-caption-btn" class="inline-flex flex-col items-center group focus:outline-none">
+                <span id="carousel-title" class="font-manrope font-semibold text-[18px] tracking-[-0.02em] text-ink group-hover:text-bronze transition-colors">412 Sterling Place</span>
+                <span id="carousel-meta" class="font-manrope text-[14px] text-muted mt-0.5">Prospect Heights · $3,450,000</span>
+              </button>
+
+              <!-- Dots-only Indicator -->
+              <div id="carousel-dots" class="flex items-center justify-center gap-2 mt-3.5" aria-label="Slide indicators"></div>
+            </div>
+          </div>
+
+          <p class="font-manrope text-[17px] leading-[1.58] text-charcoal mt-6 max-w-md">
+            Real estate broker for Park Slope, Prospect Heights and Fort Greene. I help people buy and sell on the blocks I know best.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" data-action="open-catalog" class="px-6 py-3.5 rounded-full bg-ink text-white text-[15px] font-semibold inline-flex items-center gap-2.5 active:scale-[0.98] transition-transform shadow-sm">
+              <span>See homes for sale</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DESKTOP EDITORIAL SPLIT HERO (>= lg) -->
+        <div class="hidden lg:grid grid-cols-12 gap-10 items-center">
+          <div class="col-span-6 pr-6">
+            <h1 class="font-manrope font-semibold text-[64px] xl:text-[72px] leading-[0.98] tracking-[-0.04em] text-ink">
+              Brooklyn homes,<br />
+              <span class="font-serif italic font-normal text-bronze text-[74px] xl:text-[82px]">block by block.</span>
+            </h1>
+            <p class="font-manrope text-[19px] leading-[1.6] text-charcoal mt-7 max-w-[490px]">
+              Real estate broker for Park Slope, Prospect Heights and Fort Greene. I help people buy and sell on the blocks I know best.
+            </p>
+            <div class="mt-8 flex items-center gap-3.5">
+              <button type="button" data-action="open-catalog" class="px-7 py-3.5 rounded-full bg-ink text-white text-[15px] font-semibold inline-flex items-center gap-2.5 hover:bg-bronze transition-colors">
+                <span>See homes for sale</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" data-scroll-target="#valuation" class="px-6 py-3.5 rounded-full border border-ink/15 bg-white text-ink text-[15px] font-medium hover:border-bronze/60 hover:bg-blushSoft transition-colors">
+                What’s my home worth?
+              </button>
+            </div>
+          </div>
+
+          <!-- Staggered Clip-Path Editorial Photo Trio -->
+          <div class="col-span-6 grid grid-cols-12 gap-4 items-end">
+            <button type="button" data-open-property="sterling-412" class="hero-clip col-span-7 group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-surface border border-ink/8 text-left shadow-lg">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="412 Sterling Place" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" onerror="this.src='https://placehold.co/900x1200/F2ECE4/B5765B?text=412+Sterling+Place'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <div class="text-[12px] font-mono uppercase tracking-wider text-blush">Prospect Heights</div>
+                <div class="text-[18px] font-semibold text-white mt-0.5">412 Sterling Place</div>
+                <div class="text-[13px] text-white/85">$3,450,000 · Townhouse</div>
+              </div>
+            </button>
+            <div class="col-span-5 flex flex-col gap-4">
+              <button type="button" data-open-property="berkeley-77" class="hero-clip group relative aspect-[4/3] rounded-[22px] overflow-hidden bg-surface border border-ink/8 text-left shadow-md" style="transition-delay: 140ms;">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="77 Berkeley Place, 2F" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" onerror="this.src='https://placehold.co/900x675/F2ECE4/B5765B?text=77+Berkeley+Place'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <div class="text-[15px] font-semibold text-white">77 Berkeley Place, 2F</div>
+                  <div class="text-[12px] text-white/85">Park Slope · $1,295,000</div>
+                </div>
+              </button>
+              <button type="button" data-open-property="oxford-179" class="hero-clip group relative aspect-[4/3] rounded-[22px] overflow-hidden bg-surface border border-ink/8 text-left shadow-md" style="transition-delay: 260ms;">
+                <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="179 South Oxford Street" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" onerror="this.src='https://placehold.co/900x675/F2ECE4/B5765B?text=179+South+Oxford'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <div class="text-[15px] font-semibold text-white">179 South Oxford St</div>
+                  <div class="text-[12px] text-white/85">Fort Greene · $2,150,000</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOCAL STORYTELLING (Forty Blocks — Mobile 3-Thumb Strip + Desktop Magazine Spread) -->
+    <section id="story" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+
+        <!-- Mobile 3-Thumbnail Architectural Strip -->
+        <div class="grid grid-cols-3 gap-2.5 lg:hidden mb-6 reveal">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/8">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Brownstone parlor stoop" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/F2ECE4/B5765B?text=Brooklyn'" />
+          </div>
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/8">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Afternoon sunlight parlor" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/F2ECE4/B5765B?text=Interiors'" />
+          </div>
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/8">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="Limestone townhouse facade" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/F2ECE4/B5765B?text=Blocks'" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 reveal">
+            <p class="story-highlight font-manrope font-semibold text-[27px] sm:text-[34px] lg:text-[38px] leading-[1.2] tracking-[-0.03em]">
+              I sell homes on about forty blocks of Brooklyn, and I’ve walked every one of them. I know which side gets the afternoon sun, which co-op boards take three weeks, and where the coffee line moves fastest.
+            </p>
+            <div class="mt-7">
+              <button type="button" data-action="open-about" class="px-6 py-3 rounded-full border border-ink/15 bg-white hover:border-bronze hover:bg-blushSoft text-ink text-[15px] font-medium transition-colors">
+                About Clara
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Asymmetric Architectural Spread -->
+          <div class="hidden lg:grid lg:col-span-5 grid-cols-2 gap-4 items-center reveal">
+            <div class="aspect-[3/4] rounded-[22px] overflow-hidden bg-surface border border-ink/8 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Sunlit Brooklyn parlor" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/F2ECE4/B5765B?text=Parlor'" />
+            </div>
+            <div class="space-y-4">
+              <div class="aspect-[4/3] rounded-[20px] overflow-hidden bg-surface border border-ink/8 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Window moldings and light" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F2ECE4/B5765B?text=Light'" />
+              </div>
+              <div class="aspect-[4/3] rounded-[20px] overflow-hidden bg-surface border border-ink/8 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=80" alt="Brooklyn brownstone steps" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F2ECE4/B5765B?text=Stoop'" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ON THE MARKET NOW (Clean Home View — No Search or Filters Here) -->
+    <section id="listings" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="reveal mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-manrope font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.03em] text-ink">
+              On the market <span class="font-serif italic font-normal text-bronze">now</span>
+            </h2>
+            <p class="font-manrope text-[16px] text-muted mt-2 max-w-md">
+              Every home I’m selling right now. Tap an address to see the home.
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Hover-Floating Ledger -->
+        <div class="hidden lg:grid grid-cols-12 gap-10 items-start">
+          <div id="home-ledger-list" class="col-span-7 hairline-t"></div>
+          <div class="col-span-5 sticky top-28">
+            <div class="relative aspect-[4/5] rounded-[26px] overflow-hidden bg-surface border border-ink/8 shadow-[0_24px_55px_rgba(45,36,28,0.14)]">
+              <img id="ledger-preview-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Selected Brooklyn property" class="w-full h-full object-cover transition-opacity duration-300" onerror="this.src='https://placehold.co/900x1100/F2ECE4/B5765B?text=Linden+Brooklyn'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                <div>
+                  <div id="ledger-preview-neighborhood" class="text-[12px] font-mono uppercase tracking-wider text-blush">Prospect Heights</div>
+                  <div id="ledger-preview-address" class="text-[20px] font-semibold text-white mt-0.5">412 Sterling Place</div>
+                </div>
+                <div id="ledger-preview-price" class="text-[18px] font-semibold text-white">$3,450,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Full-Width Photo-First Cards -->
+        <div id="home-mobile-cards" class="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+
+        <!-- See All Homes Button -->
+        <div class="mt-8 reveal">
+          <button type="button" data-action="open-catalog" class="px-6 py-3.5 rounded-full bg-ink text-white text-[15px] font-semibold inline-flex items-center gap-2 hover:bg-bronze transition-colors">
+            <span>See all homes</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREE NEIGHBORHOODS, KNOWN WELL -->
+    <section id="neighborhoods" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="reveal mb-8 sm:mb-10 max-w-xl">
+          <h2 class="font-manrope font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.03em] text-ink">
+            Three neighborhoods, <span class="font-serif italic font-normal text-bronze">known well</span>
+          </h2>
+          <p class="font-manrope text-[16px] text-muted mt-2">
+            Block-by-block notes on pricing, which school gate gets busy, and where the light is best.
+          </p>
+        </div>
+
+        <div id="neighborhoods-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+
+        <div class="mt-7 reveal">
+          <button type="button" data-neighborhood-guide="Park Slope" class="px-6 py-3 rounded-full border border-ink/15 bg-white hover:border-bronze hover:bg-blushSoft text-ink text-[15px] font-medium transition-colors">
+            Neighborhood guides
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE LAST 12 MONTHS (Pastel Animated Performance Visuals) -->
+    <section id="stats" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="reveal mb-8 sm:mb-10 max-w-xl">
+          <h2 class="font-manrope font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.03em] text-ink">
+            The last <span class="font-serif italic font-normal text-bronze">12 months</span>
+          </h2>
+          <p class="font-manrope text-[16px] text-muted mt-2">
+            My own sales from October 2025 to September 2026, across Park Slope, Prospect Heights and Fort Greene.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Stat 1: 38 Homes Sold (Pastel Blush Card) -->
+          <div class="reveal stat-card rounded-[24px] bg-blushSoft border border-ink/8 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <div class="stat-counter font-manrope font-semibold text-[46px] sm:text-[54px] leading-none tracking-[-0.035em] text-ink" data-target="38">0</div>
+              <div class="font-manrope text-[15px] text-muted mt-1.5">homes sold, one house each</div>
+            </div>
+            <div id="stat-houses-grid" class="grid grid-cols-10 sm:grid-cols-[repeat(13,minmax(0,1fr))] gap-2 text-charcoal"></div>
+          </div>
+
+          <!-- Stat 2: 18 Days Median Time on Market (Pastel Sage Card) -->
+          <div class="reveal stat-card rounded-[24px] bg-sageSoft border border-ink/8 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <div class="stat-counter font-manrope font-semibold text-[46px] sm:text-[54px] leading-none tracking-[-0.035em] text-ink" data-target="18" data-suffix=" days">0 days</div>
+              <div class="font-manrope text-[15px] text-muted mt-1.5">median time on market</div>
+            </div>
+            <div class="grid grid-cols-4 gap-3 items-end h-36 pt-4">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="stat-bar w-full rounded-xl bg-ink/85 h-[92%]" style="transition-delay: 80ms;"></div>
+                <span class="font-mono text-[11px] text-muted">Q4</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="stat-bar w-full rounded-xl bg-sage h-[62%]" style="transition-delay: 180ms;"></div>
+                <span class="font-mono text-[11px] text-muted">Q1</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="stat-bar w-full rounded-xl bg-bronze/80 h-[56%]" style="transition-delay: 280ms;"></div>
+                <span class="font-mono text-[11px] text-muted">Q2</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="stat-bar w-full rounded-xl bg-blush h-[44%]" style="transition-delay: 380ms;"></div>
+                <span class="font-mono text-[11px] text-muted">Q3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 3: 101% of Asking Price (Pastel Lavender Card) -->
+          <div class="reveal stat-card rounded-[24px] bg-lavenderSoft border border-ink/8 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <div class="stat-counter font-manrope font-semibold text-[46px] sm:text-[54px] leading-none tracking-[-0.035em] text-ink" data-target="101" data-suffix="%">0%</div>
+              <div class="font-manrope text-[15px] text-muted mt-1.5">of asking price on average, one dot per sale</div>
+            </div>
+            <div>
+              <div id="stat-dots-plot" class="relative h-28 w-full"></div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-muted pt-3 hairline-t">
+                <span>96%</span>
+                <span class="text-bronze font-medium">Asking price</span>
+                <span>106%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 4: 31 of 31 Co-op Board Packages (Pastel Buttercream Card) -->
+          <div class="reveal stat-card rounded-[24px] bg-butterSoft border border-ink/8 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <div class="stat-counter font-manrope font-semibold text-[46px] sm:text-[54px] leading-none tracking-[-0.035em] text-ink" data-target="31" data-suffix=" of 31">0 of 31</div>
+              <div class="font-manrope text-[15px] text-muted mt-1.5">co-op board packages approved</div>
+            </div>
+            <div id="stat-stamps-grid" class="grid grid-cols-8 sm:grid-cols-11 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RECENTLY SOLD (Flush Horizontal Snap Rail) -->
+    <section id="sold" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 mb-7 reveal flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-manrope font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.03em] text-ink">
+            Recently <span class="font-serif italic font-normal text-bronze">sold</span>
+          </h2>
+          <p class="font-manrope text-[16px] text-muted mt-2">
+            Closed deals across the neighborhood, with days on market.
+          </p>
+        </div>
+      </div>
+
+      <!-- Snap Rail Aligned Flush with Page Padding -->
+      <div class="max-w-[1200px] mx-auto">
+        <div id="recently-sold-rail" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-5 sm:scroll-pl-8 px-5 sm:px-8 pb-2"></div>
+      </div>
+
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 mt-7 reveal">
+        <button type="button" data-action="open-catalog-sold" class="px-6 py-3 rounded-full border border-ink/15 bg-white hover:border-bronze hover:bg-blushSoft text-ink text-[15px] font-medium transition-colors">
+          See all sales
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. HOME VALUATION STUDIO -->
+    <section id="valuation" class="py-12 sm:py-16 lg:py-20 hairline-t">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="reveal relative rounded-[30px] overflow-hidden border border-ink/10 p-4 sm:p-8 lg:p-10 bg-blushSoft">
+          <!-- Subtle Architectural Backdrop Photo -->
+          <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1400&q=80" alt="Brooklyn kitchen and garden light" class="absolute inset-0 w-full h-full object-cover opacity-35" onerror="this.style.display='none'" />
+          <div class="absolute inset-0 bg-gradient-to-br from-[#FAF7F2]/85 via-[#F9EFE9]/82 to-[#ECF3EE]/85"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+            <!-- Left Form Card -->
+            <div class="lg:col-span-7 rounded-[24px] bg-white/95 backdrop-blur-xl border border-ink/8 p-6 sm:p-8 shadow-[0_20px_50px_rgba(45,36,28,0.08)]">
+              <h2 class="font-manrope font-semibold text-[32px] sm:text-[40px] leading-[1.06] tracking-[-0.03em] text-ink">
+                What’s your home <span class="font-serif italic font-normal text-bronze">worth?</span>
+              </h2>
+              <p class="font-manrope text-[15px] sm:text-[16px] text-muted mt-2.5 leading-relaxed">
+                Tell me the address. I’ll come and look, then send a price range with the recent sales behind it within two days. No obligation.
+              </p>
+
+              <!-- Property Type Selector for Live Estimate -->
+              <div class="mt-5 flex flex-wrap gap-2" id="valuation-type-pills">
+                <button type="button" data-val-type="coop" class="val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-ink text-white transition-colors">Co-op</button>
+                <button type="button" data-val-type="condo" class="val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-surface text-charcoal border border-ink/8 hover:border-bronze/50 transition-colors">Condo</button>
+                <button type="button" data-val-type="townhouse" class="val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-surface text-charcoal border border-ink/8 hover:border-bronze/50 transition-colors">Townhouse</button>
+                <button type="button" data-val-type="twofamily" class="val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-surface text-charcoal border border-ink/8 hover:border-bronze/50 transition-colors">Two-family</button>
+              </div>
+
+              <form id="valuation-form" class="mt-5 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input type="text" id="val-address" required placeholder="Address (e.g. 142 Berkeley Pl)" class="pastel-input sm:col-span-2 w-full rounded-2xl px-4 py-3.5 text-[15px]" />
+                  <input type="text" id="val-unit" placeholder="Unit" class="pastel-input w-full rounded-2xl px-4 py-3.5 text-[15px]" />
+                </div>
+                <input type="email" id="val-email" required placeholder="Email" class="pastel-input w-full rounded-2xl px-4 py-3.5 text-[15px]" />
+                <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-white font-semibold text-[15px] hover:bg-bronze transition-colors active:scale-[0.99]">
+                  Request a valuation
+                </button>
+              </form>
+
+              <div id="valuation-feedback" class="hidden mt-4 rounded-2xl bg-sageSoft border border-sage/40 px-4 py-3 text-[14px] text-ink"></div>
+
+              <a href="tel:+17185550192" class="mt-4 flex items-center justify-between rounded-2xl bg-paper border border-ink/8 px-4 py-3.5 hover:border-bronze/40 transition-colors">
+                <div>
+                  <div class="text-[12px] text-muted">Prefer to talk?</div>
+                  <div class="text-[15px] font-semibold text-ink">(718) 555-0192</div>
+                </div>
+                <span class="w-10 h-10 rounded-full bg-blush text-ink flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <!-- Right Live Range Preview Card -->
+            <div class="lg:col-span-5 rounded-[24px] bg-white/95 backdrop-blur-xl border border-ink/8 p-6 sm:p-7 shadow-[0_18px_44px_rgba(45,36,28,0.08)]">
+              <div class="flex items-center justify-between">
+                <span class="text-[14px] text-muted">Your price range</span>
+                <span class="px-3 py-1 rounded-full bg-blushSoft border border-blush font-mono text-[12px] text-bronze font-medium">In 2 days</span>
+              </div>
+              <div id="val-range-display" class="font-manrope font-semibold text-[32px] sm:text-[36px] tracking-[-0.03em] text-ink mt-3">
+                $1.24M – $1.32M
+              </div>
+              <div id="val-comps-note" class="text-[14px] text-muted mt-1 pb-5 hairline-b">
+                Based on 3 co-op sales on your block
+              </div>
+              <div class="pt-4 space-y-2.5 text-[14px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal">29 President St, 3</span>
+                  <span class="font-mono text-muted">$1.19M</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal">81 Berkeley Pl, 2R</span>
+                  <span class="font-mono text-muted">$1.31M</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal">301 Lincoln Pl, 4B</span>
+                  <span class="font-mono text-muted">$1.26M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       WARM PASTEL FOOTER WITH BROOKLYN SKYLINE
+  ========================================================== -->
+  <footer class="bg-surface hairline-t pt-14 sm:pt-16 pb-10">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 hairline-b">
+        <div class="lg:col-span-6 space-y-5">
+          <h2 class="font-manrope font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.03em] text-ink">
+            Walk the blocks with me <span class="font-serif italic font-normal text-bronze">this weekend.</span>
+          </h2>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-action="open-enquiry" class="px-6 py-3.5 rounded-full bg-ink text-white text-[15px] font-semibold hover:bg-bronze transition-colors">
+              Book a viewing
+            </button>
+            <a href="tel:+17185550192" class="px-6 py-3.5 rounded-full border border-ink/15 bg-white text-ink text-[15px] font-medium hover:border-bronze hover:bg-blushSoft transition-colors">
+              Call (718) 555-0192
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-3 rounded-2xl bg-white border border-ink/8 px-4 py-3.5">
+            <span class="text-[15px] font-medium text-ink truncate">hello@lindenhomes.com</span>
+            <button type="button" data-copy-email class="shrink-0 px-3.5 py-1.5 rounded-xl bg-surface border border-ink/8 text-[13px] font-medium text-charcoal hover:text-ink hover:bg-blushSoft transition-colors">
+              Copy
+            </button>
+          </div>
+          <div>
+            <div class="text-[15px] text-ink font-medium">214 Seventh Avenue, Brooklyn, NY 11215</div>
+            <div class="text-[14px] text-muted mt-1">Tuesday to Saturday, 10 am to 6 pm</div>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] text-charcoal">
+            <button type="button" data-action="open-catalog" class="hover:text-bronze transition-colors">Homes</button>
+            <button type="button" data-scroll-target="#neighborhoods" class="hover:text-bronze transition-colors">Neighborhoods</button>
+            <button type="button" data-scroll-target="#valuation" class="hover:text-bronze transition-colors">Sell</button>
+            <button type="button" data-action="open-about" class="hover:text-bronze transition-colors">About</button>
+            <button type="button" data-action="open-enquiry" class="hover:text-bronze transition-colors">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brooklyn Rowhouse Skyline Silhouette -->
+      <div class="pt-10 pb-2 select-none" aria-hidden="true">
+        <svg class="w-full h-auto text-ink/75" viewBox="0 0 1200 120" fill="currentColor">
+          <rect x="8" y="34" width="66" height="86" rx="2" />
+          <rect x="20" y="48" width="12" height="16" fill="#F2ECE4" /><rect x="48" y="48" width="12" height="16" fill="#F2ECE4" />
+          <rect x="20" y="74" width="12" height="16" fill="#F2ECE4" /><rect x="48" y="74" width="12" height="16" fill="#F2ECE4" />
+
+          <rect x="82" y="16" width="76" height="104" rx="2" />
+          <rect x="96" y="32" width="14" height="18" fill="#F2ECE4" /><rect x="128" y="32" width="14" height="18" fill="#F2ECE4" />
+          <rect x="96" y="62" width="14" height="18" fill="#F2ECE4" /><rect x="128" y="62" width="14" height="18" fill="#F2ECE4" />
+          <rect x="112" y="92" width="16" height="28" fill="#F2ECE4" />
+
+          <rect x="166" y="42" width="68" height="78" rx="2" />
+          <rect x="180" y="56" width="12" height="16" fill="#F2ECE4" /><rect x="208" y="56" width="12" height="16" fill="#F2ECE4" />
+
+          <rect x="242" y="24" width="84" height="96" rx="2" />
+          <rect x="256" y="40" width="14" height="18" fill="#F2ECE4" /><rect x="282" y="40" width="14" height="18" fill="#F2ECE4" /><rect x="304" y="40" width="10" height="18" fill="#F2ECE4" />
+          <rect x="256" y="70" width="14" height="18" fill="#F2ECE4" /><rect x="282" y="70" width="14" height="18" fill="#F2ECE4" />
+
+          <rect x="334" y="10" width="74" height="110" rx="2" />
+          <rect x="348" y="28" width="14" height="18" fill="#F2ECE4" /><rect x="380" y="28" width="14" height="18" fill="#F2ECE4" />
+          <rect x="348" y="58" width="14" height="18" fill="#F2ECE4" /><rect x="380" y="58" width="14" height="18" fill="#F2ECE4" />
+          <rect x="364" y="90" width="14" height="30" fill="#F2ECE4" />
+
+          <rect x="416" y="38" width="70" height="82" rx="2" />
+          <rect x="430" y="52" width="14" height="16" fill="#F2ECE4" /><rect x="458" y="52" width="14" height="16" fill="#F2ECE4" />
+
+          <rect x="494" y="20" width="80" height="100" rx="2" />
+          <rect x="510" y="38" width="14" height="18" fill="#F2ECE4" /><rect x="544" y="38" width="14" height="18" fill="#F2ECE4" />
+          <rect x="510" y="68" width="14" height="18" fill="#F2ECE4" /><rect x="544" y="68" width="14" height="18" fill="#F2ECE4" />
+
+          <rect x="582" y="30" width="72" height="90" rx="2" />
+          <rect x="596" y="46" width="12" height="16" fill="#F2ECE4" /><rect x="626" y="46" width="12" height="16" fill="#F2ECE4" />
+          <rect x="596" y="74" width="12" height="16" fill="#F2ECE4" /><rect x="626" y="74" width="12" height="16" fill="#F2ECE4" />
+
+          <rect x="662" y="14" width="84" height="106" rx="2" />
+          <rect x="678" y="30" width="14" height="18" fill="#F2ECE4" /><rect x="714" y="30" width="14" height="18" fill="#F2ECE4" />
+          <rect x="678" y="60" width="14" height="18" fill="#F2ECE4" /><rect x="714" y="60" width="14" height="18" fill="#F2ECE4" />
+          <rect x="696" y="90" width="16" height="30" fill="#F2ECE4" />
+
+          <rect x="754" y="36" width="68" height="84" rx="2" />
+          <rect x="768" y="52" width="12" height="16" fill="#F2ECE4" /><rect x="796" y="52" width="12" height="16" fill="#F2ECE4" />
+
+          <rect x="830" y="22" width="80" height="98" rx="2" />
+          <rect x="846" y="38" width="14" height="18" fill="#F2ECE4" /><rect x="880" y="38" width="14" height="18" fill="#F2ECE4" />
+          <rect x="846" y="68" width="14" height="18" fill="#F2ECE4" /><rect x="880" y="68" width="14" height="18" fill="#F2ECE4" />
+
+          <rect x="918" y="40" width="68" height="80" rx="2" />
+          <rect x="932" y="56" width="12" height="16" fill="#F2ECE4" /><rect x="960" y="56" width="12" height="16" fill="#F2ECE4" />
+
+          <rect x="994" y="16" width="82" height="104" rx="2" />
+          <rect x="1010" y="34" width="14" height="18" fill="#F2ECE4" /><rect x="1046" y="34" width="14" height="18" fill="#F2ECE4" />
+          <rect x="1010" y="64" width="14" height="18" fill="#F2ECE4" /><rect x="1046" y="64" width="14" height="18" fill="#F2ECE4" />
+          <rect x="1028" y="92" width="14" height="28" fill="#F2ECE4" />
+
+          <rect x="1084" y="32" width="108" height="88" rx="2" />
+          <rect x="1100" y="48" width="14" height="16" fill="#F2ECE4" /><rect x="1130" y="48" width="14" height="16" fill="#F2ECE4" /><rect x="1160" y="48" width="14" height="16" fill="#F2ECE4" />
+          <rect x="1100" y="76" width="14" height="16" fill="#F2ECE4" /><rect x="1130" y="76" width="14" height="16" fill="#F2ECE4" /><rect x="1160" y="76" width="14" height="16" fill="#F2ECE4" />
+        </svg>
+      </div>
+
+      <!-- Oversized Wordmark -->
+      <div class="font-manrope font-semibold text-[clamp(64px,16vw,176px)] leading-[0.88] tracking-[-0.045em] text-ink select-none">
+        Linden
+      </div>
+
+      <div class="mt-6 pt-5 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-muted">
+        <div>Linden Real Estate LLC · NYS Real Estate Broker #10491207342 · Equal Housing Opportunity</div>
+        <div>Brooklyn, New York</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DEDICATED FULL-PAGE "HOMES FOR SALE" CATALOG VIEW
+  ========================================================== -->
+  <div id="homes-catalog-view" class="overlay-view fixed inset-0 z-[58] bg-paper overflow-y-auto pt-[86px] pb-20" aria-hidden="true">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+      <button type="button" id="catalog-back-btn" class="inline-flex items-center gap-2 text-[14px] font-medium text-muted hover:text-ink transition-colors mb-5">
+        <span aria-hidden="true">←</span>
+        <span>Back to home</span>
+      </button>
+
+      <div>
+        <h1 id="catalog-heading" class="font-manrope font-semibold text-[36px] sm:text-[46px] leading-[1.04] tracking-[-0.035em] text-ink">
+          Homes for <span class="font-serif italic font-normal text-bronze">sale</span>
+        </h1>
+        <p class="font-manrope text-[16px] text-muted mt-2 max-w-lg">
+          Every active listing and recent closing across Park Slope, Prospect Heights, and Fort Greene.
+        </p>
+      </div>
+
+      <!-- Controls Bar: Pill Search + For Sale/Sold Segmented Pill + Neighborhood Dropdown Pill (z-40 above cards) -->
+      <div class="relative z-40 mt-7 flex flex-col gap-3 max-w-2xl">
+        <!-- Pill Search Input -->
+        <div class="relative w-full">
+          <svg class="w-[18px] h-[18px] text-ink absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="catalog-search-input" placeholder="Search address, block, or home type" class="pastel-input w-full rounded-full pl-11 pr-9 sm:pl-12 sm:pr-11 py-3.5 text-[15px] placeholder:text-[13.5px] sm:placeholder:text-[15px] shadow-[0_6px_22px_rgba(45,36,28,0.05)]" />
+          <button type="button" id="catalog-search-clear" class="hidden absolute right-3 sm:right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface text-muted hover:text-ink flex items-center justify-center" aria-label="Clear search">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- For Sale / Sold Segmented Pill Toggle -->
+        <div id="catalog-status-track" class="seg-track grid grid-cols-2 w-full">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" data-catalog-status="active" class="catalog-status-btn seg-btn active py-3 px-4 text-[15px] font-medium flex items-center justify-center gap-2.5">
+            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+              <path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"></path>
+            </svg>
+            <span>For Sale</span>
+          </button>
+          <button type="button" data-catalog-status="sold" class="catalog-status-btn seg-btn py-3 px-4 text-[15px] font-medium flex items-center justify-center gap-2.5">
+            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>Sold</span>
+          </button>
+        </div>
+
+        <!-- Compact Neighborhood Filter Pill Dropdown -->
+        <div class="relative w-full" id="catalog-filter-wrap">
+          <button type="button" id="catalog-filter-btn" class="w-full px-5 py-3.5 rounded-full bg-white border border-ink/10 hover:border-bronze/50 flex items-center justify-between gap-3 text-[15px] text-ink transition-colors shadow-[0_4px_16px_rgba(45,36,28,0.03)]" aria-expanded="false">
+            <span class="flex items-center gap-3 truncate">
+              <svg class="w-[18px] h-[18px] text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="8" x2="20" y2="8"></line>
+                <line x1="4" y1="16" x2="20" y2="16"></line>
+                <circle cx="9" cy="8" r="2.2" fill="#FFFFFF"></circle>
+                <circle cx="15" cy="16" r="2.2" fill="#FFFFFF"></circle>
+              </svg>
+              <span id="catalog-filter-label" class="font-medium text-ink truncate">All neighborhoods</span>
+            </span>
+            <svg id="catalog-filter-chevron" class="w-[18px] h-[18px] text-ink shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- Solid High-Z Filter Popover -->
+          <div id="catalog-filter-menu" class="filter-popover absolute left-0 right-0 mt-2 z-50 rounded-[22px] bg-white border border-ink/12 p-1.5 shadow-[0_24px_55px_rgba(45,36,28,0.16)]">
+            <button type="button" data-catalog-neighborhood="All" class="catalog-nb-opt w-full px-3.5 py-2.5 rounded-xl hover:bg-blushSoft text-left text-[14px] flex items-center justify-between text-ink font-medium">
+              <span>All neighborhoods</span>
+              <span class="check-mark text-bronze font-semibold">✓</span>
+            </button>
+            <button type="button" data-catalog-neighborhood="Park Slope" class="catalog-nb-opt w-full px-3.5 py-2.5 rounded-xl hover:bg-blushSoft text-left text-[14px] flex items-center justify-between text-charcoal">
+              <span>Park Slope</span>
+              <span class="check-mark text-bronze font-semibold opacity-0">✓</span>
+            </button>
+            <button type="button" data-catalog-neighborhood="Prospect Heights" class="catalog-nb-opt w-full px-3.5 py-2.5 rounded-xl hover:bg-sageSoft text-left text-[14px] flex items-center justify-between text-charcoal">
+              <span>Prospect Heights</span>
+              <span class="check-mark text-bronze font-semibold opacity-0">✓</span>
+            </button>
+            <button type="button" data-catalog-neighborhood="Fort Greene" class="catalog-nb-opt w-full px-3.5 py-2.5 rounded-xl hover:bg-lavenderSoft text-left text-[14px] flex items-center justify-between text-charcoal">
+              <span>Fort Greene</span>
+              <span class="check-mark text-bronze font-semibold opacity-0">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="relative z-10 mt-5 flex items-center justify-end px-1">
+        <span id="catalog-count" class="font-manrope text-[13.5px] font-medium tracking-[-0.01em] text-ink/35"></span>
+      </div>
+
+      <!-- Catalog Cards Grid (Lower z-10 so filter popover floats cleanly above) -->
+      <div id="catalog-grid" class="relative z-10 mt-3 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-PAGE PROPERTY DETAIL VIEW
+  ========================================================== -->
+  <div id="property-page-view" class="overlay-view fixed inset-0 z-[60] bg-paper overflow-y-auto pt-[84px] pb-20" aria-hidden="true">
+    <div id="property-page-content" class="max-w-[1120px] mx-auto px-5 sm:px-8"></div>
+  </div>
+
+  <!-- =========================================================
+       HAND-SLIDABLE 1:1 FULL-SCREEN PHOTO LIGHTBOX
+  ========================================================== -->
+  <div id="photo-lightbox" class="modal-backdrop fixed inset-0 z-[90] bg-[#161412]/95 backdrop-blur-2xl flex flex-col justify-between" aria-hidden="true">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between px-4 sm:px-6 pt-5 pb-2 z-10">
+      <div id="lightbox-counter" class="px-3.5 py-1.5 rounded-full bg-white/12 border border-white/15 font-mono text-[12px] text-white">
+        1 / 5
+      </div>
+      <button type="button" id="lightbox-close-btn" class="w-10 h-10 rounded-full bg-paper text-ink flex items-center justify-center hover:bg-blush transition-colors" aria-label="Close gallery">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Swipeable Stage -->
+    <div id="lightbox-stage" class="relative flex-1 overflow-hidden flex items-center">
+      <div id="lightbox-track" class="w-full"></div>
+    </div>
+
+    <!-- Bottom Thumbnails + Capsule Controls -->
+    <div class="px-4 sm:px-6 pb-6 pt-2 flex flex-col items-center gap-3.5 z-10">
+      <div id="lightbox-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full py-1"></div>
+      <div class="flex items-center gap-3 px-3 py-1.5 rounded-full bg-white/12 border border-white/15">
+        <button type="button" id="lightbox-prev" class="w-9 h-9 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition-colors" aria-label="Previous photo">
+          ‹
+        </button>
+        <div id="lightbox-dots" class="flex items-center gap-1.5"></div>
+        <button type="button" id="lightbox-next" class="w-9 h-9 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition-colors" aria-label="Next photo">
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NEIGHBORHOOD MORNING GUIDE MODAL
+  ========================================================== -->
+  <div id="neighborhood-modal" class="modal-backdrop fixed inset-0 z-[80] bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" aria-hidden="true">
+    <div class="modal-panel relative w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-[28px] bg-paper border border-ink/10 p-6 sm:p-7 shadow-2xl">
+      <button type="button" data-close-modal="neighborhood-modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-surface border border-ink/10 text-ink hover:bg-ink hover:text-white flex items-center justify-center transition-colors" aria-label="Close guide">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="neighborhood-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ABOUT CLARA MODAL
+  ========================================================== -->
+  <div id="about-modal" class="modal-backdrop fixed inset-0 z-[80] bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" aria-hidden="true">
+    <div class="modal-panel relative w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-[28px] bg-paper border border-ink/10 p-6 sm:p-7 shadow-2xl">
+      <button type="button" data-close-modal="about-modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-surface border border-ink/10 text-ink hover:bg-ink hover:text-white flex items-center justify-center transition-colors" aria-label="Close About Clara">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="pr-10">
+        <div class="font-mono text-[12px] uppercase tracking-wider text-bronze">Principal Broker</div>
+        <h3 class="font-manrope font-semibold text-[30px] tracking-[-0.03em] text-ink mt-1">Clara Bennett</h3>
+      </div>
+      <div class="mt-4 aspect-[16/10] rounded-2xl overflow-hidden bg-surface border border-ink/8">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Clara Bennett, Brooklyn real estate broker" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/800x500/F2ECE4/B5765B?text=Clara+Bennett'" />
+      </div>
+      <p class="font-manrope text-[15px] leading-relaxed text-charcoal mt-5">
+        Eleven years selling exclusively across Park Slope, Prospect Heights, and Fort Greene. Before founding Linden on Seventh Avenue, I spent six years studying historic limestone restoration and Brooklyn co-op financials.
+      </p>
+      <p class="font-manrope text-[15px] leading-relaxed text-muted mt-3">
+        I take on no more than six active homes at a time so I can personally host every showing, review every board package line by line, and answer your call myself.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" data-action="open-enquiry" class="px-5 py-3 rounded-full bg-ink text-white text-[14px] font-semibold hover:bg-bronze transition-colors">
+          Enquire on WhatsApp
+        </button>
+        <a href="tel:+17185550192" class="px-5 py-3 rounded-full border border-ink/15 bg-white text-ink text-[14px] font-medium hover:border-bronze transition-colors">
+          (718) 555-0192
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GLOBAL WHATSAPP ENQUIRY MODAL
+  ========================================================== -->
+  <div id="enquiry-modal" class="modal-backdrop fixed inset-0 z-[80] bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" aria-hidden="true">
+    <div class="modal-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[28px] bg-paper border border-ink/10 p-6 sm:p-7 shadow-2xl">
+      <button type="button" data-close-modal="enquiry-modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-surface border border-ink/10 text-ink hover:bg-ink hover:text-white flex items-center justify-center transition-colors" aria-label="Close enquiry modal">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="pr-10">
+        <h3 class="font-manrope font-semibold text-[26px] tracking-[-0.03em] text-ink">Enquire on WhatsApp</h3>
+        <p class="text-[14px] text-muted mt-1">Fill in your details and your message opens preformatted in WhatsApp.</p>
+      </div>
+
+      <!-- Auto-Attached Property Badge (visible when opened from a property page) -->
+      <div id="modal-property-badge" class="hidden mt-4 rounded-2xl bg-blushSoft border border-blush px-4 py-3">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-bronze">Enquiring about</div>
+        <div id="modal-property-name" class="text-[14px] font-semibold text-ink mt-0.5"></div>
+      </div>
+
+      <form id="modal-whatsapp-form" class="mt-4 space-y-3">
+        <input type="text" id="modal-wa-name" required placeholder="Your Name" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+        <input type="tel" id="modal-wa-phone" required placeholder="Phone Number" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+        <input type="email" id="modal-wa-email" required placeholder="Email Address" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+        <textarea id="modal-wa-note" rows="2" placeholder="Optional note or preferred viewing day" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px] resize-none"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-white font-semibold text-[15px] hover:bg-bronze transition-colors flex items-center justify-center gap-2">
+          <span>Send via WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <a href="tel:+17185550192" class="mt-4 flex items-center justify-between rounded-2xl bg-white border border-ink/8 px-4 py-3 hover:border-bronze/40 transition-colors">
+        <div>
+          <div class="text-[12px] text-muted">Prefer to talk?</div>
+          <div class="text-[14px] font-semibold text-ink">(718) 555-0192</div>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-blush text-ink flex items-center justify-center text-sm">☎</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-full bg-ink text-white text-[14px] font-medium shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVE ENGINE
+  ========================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '17185550192';
+
+    const LINDEN_DATA = {
+      properties: [
+        {
+          id: 'sterling-412',
+          status: 'active',
+          address: '412 Sterling Place',
+          neighborhood: 'Prospect Heights',
+          type: 'Townhouse',
+          fullType: 'Single-family brownstone',
+          beds: '5 bd',
+          baths: '3.5 ba',
+          sqft: '3,240 sq ft',
+          price: '$3,450,000',
+          yearBuilt: '1899 · 20 ft wide',
+          summary: 'Four-story Neo-Grec brownstone between Washington and Underhill with restored pier mirrors, a south-facing bluestone garden, and central air hidden behind original crown plaster.',
+          loves: [
+            'South garden light pours into the chef’s kitchen from 10 am through sunset.',
+            'Original pocket doors, marble mantels, and wide-plank pine floors intact on every story.',
+            'Two blocks to the 2/3 at Grand Army Plaza and Saturday Greenmarket.'
+          ],
+          knows: [
+            'Top-floor skylight is original single-pane; budget ~$12k if you want triple-glazed.',
+            'Delivered vacant with updated 200-amp electrical and copper plumbing.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Parlor Floor', rooms: [['Front Parlor', '15\' × 19\''], ['Library Hall', '11\' × 14\''], ['Dining Room', '18\' × 16\''], ['Deck', '18\' × 8\'']] },
+            { label: 'Garden Floor', rooms: [['Mudroom', '9\' × 10\''], ['Eat-in Kitchen', '18\' × 20\''], ['South Garden', '20\' × 44\''], ['Powder Room', '6\' × 5\'']] },
+            { label: 'Upper Floors', rooms: [['Primary Suite', '18\' × 17\''], ['Bedroom 2', '12\' × 15\''], ['Bedroom 3', '11\' × 13\''], ['Study', '10\' × 11\'']] }
+          ],
+          walkTimes: [
+            ['Grand Army Plaza 2/3', '3 min'],
+            ['Prospect Park West Gate', '4 min'],
+            ['Vanderbilt Ave Coffee & Dining', '2 min'],
+            ['Brooklyn Museum', '6 min']
+          ]
+        },
+        {
+          id: 'berkeley-77',
+          status: 'active',
+          address: '77 Berkeley Place, 2F',
+          neighborhood: 'Park Slope',
+          type: 'Co-op',
+          fullType: 'Parlor-floor brownstone co-op',
+          beds: '2 bd',
+          baths: '1 ba',
+          sqft: '1,180 sq ft',
+          price: '$1,295,000',
+          yearBuilt: '1892 · 8-unit self-managed',
+          summary: 'Soaring 11-foot parlor ceilings, tall triple-bay front windows looking onto tree canopy, and a quiet rear primary bedroom over deep brownstone gardens.',
+          loves: [
+            'Wood-burning fireplace with carved walnut mantel inspected and swept this fall.',
+            'Strong underlying reserve fund and no flip tax in an 8-family co-op.',
+            'Dedicated 70 sq ft dry storage room and bike hooks in the cellar.'
+          ],
+          knows: [
+            'One flight up on a gentle brownstone stoop; no elevator.',
+            'In-unit washer/dryer is already installed and board-approved.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Parlor Residence', rooms: [['Bay Living Room', '18\' × 19\''], ['Galley Kitchen', '9\' × 13\''], ['Primary Bedroom', '13\' × 15\''], ['Second Bedroom', '10\' × 12\'']] }
+          ],
+          walkTimes: [
+            ['7th Ave B/Q Train', '3 min'],
+            ['Park Slope Food Coop', '2 min'],
+            ['Prospect Park Meadow', '5 min'],
+            ['Fifth Ave Shops', '2 min']
+          ]
+        },
+        {
+          id: 'oxford-179',
+          status: 'active',
+          address: '179 South Oxford Street',
+          neighborhood: 'Fort Greene',
+          type: 'Condo',
+          fullType: 'Garden duplex condominium',
+          beds: '3 bd',
+          baths: '2.5 ba',
+          sqft: '1,960 sq ft',
+          price: '$2,150,000',
+          yearBuilt: '1904 · Boutique 3-unit condo',
+          summary: 'Architectural garden duplex on Fort Greene’s quietest historic block, opening through steel-framed French doors onto a private landscaped cedar terrace.',
+          loves: [
+            'Custom white-oak millwork kitchen with honed soapstone island and walk-in pantry.',
+            'Private street entrance under the stoop makes stroller and bike storage effortless.',
+            'Quiet, sunlit rec level with radiant heated concrete floors.'
+          ],
+          knows: [
+            'Lower recreation level has legal egress window and half bath.',
+            'Pets welcome; low common charges in a three-unit self-managed condo.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Garden Level', rooms: [['Living & Dining', '18\' × 24\''], ['Soapstone Kitchen', '14\' × 16\''], ['Cedar Garden', '19\' × 36\''], ['Guest Bedroom', '11\' × 13\'']] },
+            { label: 'Parlor Level', rooms: [['Primary Suite', '16\' × 17\''], ['Bedroom 2', '12\' × 14\''], ['Dressing Study', '9\' × 10\''], ['Laundry', '6\' × 7\'']] }
+          ],
+          walkTimes: [
+            ['Fort Greene Park', '3 min'],
+            ['Atlantic Terminal (9 lines)', '4 min'],
+            ['BAM & Greene Grape', '3 min'],
+            ['Fulton St C Train', '2 min']
+          ]
+        },
+        {
+          id: 'lafayette-214',
+          status: 'active',
+          address: '214 Lafayette Avenue',
+          neighborhood: 'Fort Greene',
+          type: 'Co-op',
+          fullType: 'Corner prewar co-op',
+          beds: '2 bd',
+          baths: '2 ba',
+          sqft: '1,340 sq ft',
+          price: '$1,640,000',
+          yearBuilt: '1926 · Elevator prewar',
+          summary: 'Double-exposure corner residence with curved plaster archways, herringbone oak floors, and unobstructed morning views over Fort Greene’s landmark treetops.',
+          loves: [
+            'Eight oversized windows facing south and east bring light into every room including both baths.',
+            'Gracious entry foyer doubles easily as a quiet work-from-home nook.',
+            'Live-in super, elevator, and shared landscaped courtyard.'
+          ],
+          knows: [
+            'Co-op allows up to 80% financing and board interviews are scheduled within 3 weeks.',
+            'Pied-à-terre considered case by case.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Main Residence', rooms: [['Corner Living Room', '15\' × 22\''], ['Windowed Kitchen', '10\' × 13\''], ['Primary Suite', '13\' × 17\''], ['Second Bedroom', '11\' × 14\'']] }
+          ],
+          walkTimes: [
+            ['Clinton-Washington G', '2 min'],
+            ['Fort Greene Park', '4 min'],
+            ['Dekalb Ave Dining', '3 min'],
+            ['Pratt Sculpture Park', '5 min']
+          ]
+        },
+        {
+          id: 'union-843',
+          status: 'active',
+          address: '843 Union Street',
+          neighborhood: 'Park Slope',
+          type: 'Two-family',
+          fullType: 'Center Slope limestone',
+          beds: '5 bd',
+          baths: '3.5 ba',
+          sqft: '3,480 sq ft',
+          price: '$2,875,000',
+          yearBuilt: '1901 · Owner triplex + garden rental',
+          summary: 'Barrel-front Park Slope limestone half a block from Seventh Avenue, configured as a grand owner’s triplex above a high-income garden one-bedroom.',
+          loves: [
+            'Garden apartment currently brings $3,600/mo or can be seamlessly opened back into a single-family.',
+            'Original stained-glass skylight illuminates the mahogany center stair.',
+            'Zoned for PS 321, three blocks from the entrance.'
+          ],
+          knows: [
+            'Roof membrane replaced in 2024 with 15-year transferable warranty.',
+            'Owner’s kitchen is clean and functional, ready for your personal finishes.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Owner Triplex', rooms: [['Barrel Front Parlor', '16\' × 20\''], ['Formal Dining', '15\' × 18\''], ['Primary Suite', '17\' × 16\''], ['Three Bedrooms', 'Top Floor']] },
+            { label: 'Garden Rental', rooms: [['Living Room', '14\' × 16\''], ['Kitchen', '10\' × 12\''], ['Garden Bedroom', '12\' × 14\''], ['Patio Access', '19\' × 34\'']] }
+          ],
+          walkTimes: [
+            ['Seventh Ave Corridor', '1 min'],
+            ['Prospect Park', '4 min'],
+            ['Grand Army Plaza 2/3', '5 min'],
+            ['PS 321', '3 min']
+          ]
+        },
+        {
+          id: 'garfield-12',
+          status: 'sold',
+          soldDays: 'Sold in 16 days',
+          soldDate: 'August 2026',
+          address: '12 Garfield Place',
+          neighborhood: 'Park Slope',
+          type: 'Townhouse',
+          fullType: 'Four-story brownstone',
+          beds: '4 bd',
+          baths: '3 ba',
+          sqft: '3,080 sq ft',
+          price: '$3,100,000',
+          yearBuilt: '1896 · Center Slope',
+          summary: 'Restored Center Slope brownstone sold after two Sunday open houses and three competing offers.',
+          loves: [
+            'Original parlor pier mirror and walnut shutters preserved intact.',
+            'Deep planted garden shaded by a 50-year-old Japanese maple.'
+          ],
+          knows: [
+            'Sold at 103% of asking price in 16 days.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Parlor & Garden', rooms: [['Parlor', '16\' × 22\''], ['Kitchen', '15\' × 18\''], ['Garden', '19\' × 42\''], ['Bedrooms', 'Upper 2 Floors']] }
+          ],
+          walkTimes: [
+            ['Fifth Ave Dining', '2 min'],
+            ['Prospect Park', '5 min'],
+            ['Union St R Train', '4 min'],
+            ['Seventh Ave', '3 min']
+          ]
+        },
+        {
+          id: 'lincoln-301',
+          status: 'sold',
+          soldDays: 'Sold in 19 days',
+          soldDate: 'July 2026',
+          address: '301 Lincoln Place, 4B',
+          neighborhood: 'Prospect Heights',
+          type: 'Co-op',
+          fullType: 'Top-floor prewar co-op',
+          beds: '2 bd',
+          baths: '1.5 ba',
+          sqft: '1,210 sq ft',
+          price: '$1,385,000',
+          yearBuilt: '1918 · Landmark block',
+          summary: 'Sun-drenched top-floor two-bedroom overlooking brownstone rooftops just off Grand Army Plaza.',
+          loves: [
+            'Skylit dining room and renovated marble bath.',
+            'Board package approved cleanly in two weeks.'
+          ],
+          knows: [
+            'Sold at 102% of asking price.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Top Floor', rooms: [['Living Room', '14\' × 20\''], ['Dining Nook', '10\' × 12\''], ['Primary Bedroom', '13\' × 15\''], ['Bedroom 2', '10\' × 13\'']] }
+          ],
+          walkTimes: [
+            ['Grand Army Plaza', '2 min'],
+            ['Prospect Park', '3 min'],
+            ['Vanderbilt Ave', '3 min'],
+            ['Brooklyn Botanic Garden', '6 min']
+          ]
+        },
+        {
+          id: 'portland-148',
+          status: 'sold',
+          soldDays: 'Sold in 14 days',
+          soldDate: 'June 2026',
+          address: '148 South Portland Ave',
+          neighborhood: 'Fort Greene',
+          type: 'Condo',
+          fullType: 'Parlor floor-through',
+          beds: '3 bd',
+          baths: '2 ba',
+          sqft: '1,620 sq ft',
+          price: '$1,940,000',
+          yearBuilt: '1888 · Historic district',
+          summary: 'Wide-planked floor-through overlooking Fort Greene Park with tall casement windows and a private balcony.',
+          loves: [
+            'Steps from Saturday morning farmers market along Washington Park.',
+            'Private rear deck looking onto quiet landmark gardens.'
+          ],
+          knows: [
+            'Closed all-cash in 38 days.'
+          ],
+          photos: [
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1400&q=80',
+            'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'
+          ],
+          floors: [
+            { label: 'Floor-Through', rooms: [['Front Salon', '18\' × 19\''], ['Kitchen', '12\' × 14\''], ['Primary Suite', '14\' × 16\''], ['Balcony', '18\' × 7\'']] }
+          ],
+          walkTimes: [
+            ['Fort Greene Park', '1 min'],
+            ['Fulton St C Train', '3 min'],
+            ['BAM Opera House', '4 min'],
+            ['Dekalb Ave', '2 min']
+          ]
+        }
+      ],
+      neighborhoods: [
+        {
+          name: 'Park Slope',
+          stat: 'Median $1.65M · 24 days',
+          tagline: 'Brownstone stoops, morning Prospect Park loops, and deep limestone gardens.',
+          image: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80',
+          morningNote: 'Start at 7:45 am at Winner on 7th Avenue before the line wraps the corner, walk up Berkeley Place where the south-side stoops catch the first warmth, and loop Prospect Park’s Long Meadow.',
+          facts: [
+            ['Sweet-spot blocks', 'Berkeley, Carroll, Garfield & Montgomery'],
+            ['Co-op board pace', 'Usually 3–4 weeks for smaller self-managed brownstones'],
+            ['Transit anchors', '2/3 at Grand Army Plaza, B/Q at 7th Ave, F/G at 7th Ave']
+          ]
+        },
+        {
+          name: 'Prospect Heights',
+          stat: 'Median $1.42M · 21 days',
+          tagline: 'Wide tree-lined avenues, Vanderbilt Open Streets, and prewar elevator co-ops.',
+          image: 'https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1000&q=80',
+          morningNote: 'Grab an espresso on Underhill Avenue, stroll past the landmark limestone rows on Sterling and Park Place, and spend Saturday morning at the Grand Army Plaza Greenmarket.',
+          facts: [
+            ['Sweet-spot blocks', 'Sterling, St. Johns, Lincoln & Underhill'],
+            ['Housing mix', '1920s elevator co-ops alongside 20-ft brownstones'],
+            ['Transit anchors', '2/3 at Eastern Pkwy, B/Q at 7th Ave, C at Clinton-Washington']
+          ]
+        },
+        {
+          name: 'Fort Greene',
+          stat: 'Median $1.58M · 19 days',
+          tagline: 'Italianate brownstones, Fort Greene Park hills, and lively evening dining.',
+          image: 'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=1000&q=80',
+          morningNote: 'Walk South Portland Avenue straight into Fort Greene Park for the Saturday farmers market, pick up bread on Dekalb, and catch late-afternoon light along South Oxford’s historic stoops.',
+          facts: [
+            ['Sweet-spot blocks', 'South Oxford, South Portland, Carlton & Adelphi'],
+            ['Market tempo', 'Fastest-moving listings in my 40-block radius (19 days median)'],
+            ['Transit anchors', 'Atlantic Terminal (9 subway lines + LIRR), C at Lafayette, G at Fulton']
+          ]
+        }
+      ],
+      valuations: {
+        coop: { range: '$1.24M – $1.32M', note: 'Based on 3 co-op sales on your block' },
+        condo: { range: '$1.85M – $2.05M', note: 'Based on 4 boutique condo closings nearby' },
+        townhouse: { range: '$3.25M – $3.60M', note: 'Based on 3 single-family brownstone sales' },
+        twofamily: { range: '$2.75M – $3.05M', note: 'Based on 4 two-family limestone sales' }
+      }
+    };
+
+    /* =========================================================
+       GLOBAL STATE & SCROLL LOCK MANAGER
+    ========================================================== */
+    const state = {
+      carouselIdx: 0,
+      catalogStatus: 'active',
+      catalogNeighborhood: 'All',
+      catalogQuery: '',
+      activePropertyId: null,
+      lightboxPhotos: [],
+      lightboxAddress: '',
+      lightboxIdx: 0,
+      toastTimer: null,
+    };
+
+    function getActiveProperties() {
+      return LINDEN_DATA.properties.filter(p => p.status === 'active');
+    }
+
+    function getSoldProperties() {
+      return LINDEN_DATA.properties.filter(p => p.status === 'sold');
+    }
+
+    function getPropertyById(id) {
+      return LINDEN_DATA.properties.find(p => p.id === id);
+    }
+
+    function getNeighborhoodPillClass(nb) {
+      if (nb === 'Park Slope') return 'bg-blushSoft text-ink border border-blush';
+      if (nb === 'Prospect Heights') return 'bg-sageSoft text-ink border border-sage/50';
+      return 'bg-lavenderSoft text-ink border border-lavender/70';
+    }
+
+    function syncBodyScrollLock() {
+      const mobileMenuOpen = document.getElementById('mobile-menu').classList.contains('open');
+      const catalogOpen = document.getElementById('homes-catalog-view').classList.contains('open');
+      const propertyOpen = document.getElementById('property-page-view').classList.contains('open');
+      const lightboxOpen = document.getElementById('photo-lightbox').classList.contains('open');
+      const modalOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
+
+      document.body.style.overflow = (mobileMenuOpen || catalogOpen || propertyOpen || lightboxOpen || modalOpen) ? 'hidden' : '';
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (e) {
+        showToast(text);
+      }
+    }
+
+    function sendWhatsAppEnquiry({ name, phone, email, note, property }) {
+      const lines = [
+        'Hi Clara, I would like to make an enquiry via Linden.',
+      ];
+      if (property) {
+        lines.push(`*Property:* ${property.address} (${property.neighborhood} · ${property.price})`);
+      }
+      lines.push(`*Name:* ${name}`);
+      lines.push(`*Phone:* ${phone}`);
+      lines.push(`*Email:* ${email}`);
+      if (note && note.trim()) {
+        lines.push(`*Message:* ${note.trim()}`);
+      }
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp enquiry…');
+    }
+
+    /* =========================================================
+       HEADER SCROLL PROGRESS & FROST
+    ========================================================== */
+    const siteHeader = document.getElementById('site-header');
+    const scrollProgress = document.getElementById('scroll-progress');
+
+    function updateScrollProgress(customEl = null) {
+      let scrollTop = 0;
+      let maxScroll = 1;
+      if (customEl) {
+        scrollTop = customEl.scrollTop;
+        maxScroll = Math.max(1, customEl.scrollHeight - customEl.clientHeight);
+      } else {
+        scrollTop = window.scrollY || document.documentElement.scrollTop;
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
+      scrollProgress.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+      siteHeader.classList.toggle('scrolled', scrollTop > 18);
+    }
+
+    window.addEventListener('scroll', () => {
+      const propView = document.getElementById('property-page-view');
+      const catView = document.getElementById('homes-catalog-view');
+      if (!propView.classList.contains('open') && !catView.classList.contains('open')) {
+        updateScrollProgress();
+      }
+    }, { passive: true });
+
+    document.getElementById('homes-catalog-view').addEventListener('scroll', (e) => {
+      if (e.currentTarget.classList.contains('open')) updateScrollProgress(e.currentTarget);
+    }, { passive: true });
+
+    document.getElementById('property-page-view').addEventListener('scroll', (e) => {
+      if (e.currentTarget.classList.contains('open')) updateScrollProgress(e.currentTarget);
+    }, { passive: true });
+
+    /* =========================================================
+       MOBILE MENU & DESKTOP DROPDOWN
+    ========================================================== */
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+    function toggleMobileMenu(forceState = null) {
+      const shouldOpen = forceState !== null ? forceState : !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', shouldOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!shouldOpen));
+      mobileMenuToggle.classList.toggle('menu-open', shouldOpen);
+      mobileMenuToggle.setAttribute('aria-expanded', String(shouldOpen));
+      if (shouldOpen) {
+        mobileMenu.scrollTop = 0;
+      }
+      syncBodyScrollLock();
+    }
+
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileMenu();
+    });
+
+    const nbBtn = document.getElementById('desktop-neighborhoods-btn');
+    const nbMenu = document.getElementById('desktop-neighborhoods-menu');
+    const nbChevron = document.getElementById('desktop-neighborhoods-chevron');
+
+    function toggleDesktopNbDropdown(forceState = null) {
+      const open = forceState !== null ? forceState : !nbMenu.classList.contains('open');
+      nbMenu.classList.toggle('open', open);
+      nbBtn.setAttribute('aria-expanded', String(open));
+      nbChevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+
+    nbBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDesktopNbDropdown();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('desktop-neighborhoods-wrap').contains(e.target)) {
+        toggleDesktopNbDropdown(false);
+      }
+      const filterWrap = document.getElementById('catalog-filter-wrap');
+      if (filterWrap && !filterWrap.contains(e.target)) {
+        toggleCatalogFilter(false);
+      }
+    });
+
+    /* =========================================================
+       MOBILE 3:4 SPACED HERO COVERFLOW CAROUSEL
+    ========================================================== */
+    const carouselStage = document.getElementById('hero-carousel-stage');
+    const carouselDots = document.getElementById('carousel-dots');
+    const carouselTitle = document.getElementById('carousel-title');
+    const carouselMeta = document.getElementById('carousel-meta');
+    const carouselCaptionBtn = document.getElementById('carousel-caption-btn');
+    let carouselCards = [];
+    let carouselItems = [];
+
+    function initHeroCarousel() {
+      carouselItems = getActiveProperties();
+      const countLabel = document.getElementById('mobile-menu-homes-count');
+      if (countLabel) countLabel.textContent = `${carouselItems.length} for sale`;
+
+      carouselStage.innerHTML = '';
+      carouselDots.innerHTML = '';
+      carouselCards = [];
+
+      carouselItems.forEach((prop, idx) => {
+        const card = document.createElement('div');
+        card.className = 'coverflow-card is-animating';
+        card.innerHTML = `
+          <img src="${prop.photos[0]}" alt="${prop.address}" draggable="false" onerror="this.src='https://placehold.co/600x800/F2ECE4/B5765B?text=${encodeURIComponent(prop.address)}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+        `;
+        card.addEventListener('click', () => {
+          if (Math.abs(lastDragDist) > 8) return;
+          if (idx === state.carouselIdx) {
+            openPropertyPage(prop.id);
+          } else {
+            state.carouselIdx = idx;
+            layoutCarousel(0, true);
+          }
+        });
+        carouselStage.appendChild(card);
+        carouselCards.push(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'h-2 rounded-full transition-all duration-300';
+        dot.setAttribute('aria-label', `Show ${prop.address}`);
+        dot.addEventListener('click', () => {
+          state.carouselIdx = idx;
+          layoutCarousel(0, true);
+        });
+        carouselDots.appendChild(dot);
+      });
+
+      carouselCaptionBtn.onclick = () => {
+        const current = carouselItems[state.carouselIdx];
+        if (current) openPropertyPage(current.id);
+      };
+
+      bindCarouselGestures();
+      layoutCarousel(0, false);
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => layoutCarousel(0, false));
+        ro.observe(carouselStage);
+      }
+      window.addEventListener('resize', () => layoutCarousel(0, false));
+    }
+
+    function layoutCarousel(dragOffset = 0, animate = true) {
+      if (!carouselCards.length) return;
+      const stageW = carouselStage.clientWidth || window.innerWidth || 360;
+      const cardW = Math.min(Math.max(stageW * 0.62, 210), 275);
+      const cardH = Math.round(cardW * (4 / 3)); // 3:4 portrait aspect ratio
+      carouselStage.style.height = `${cardH + 24}px`;
+
+      const sideScale = 0.86;
+      const gap = 16; // Clean 16px breathing room between center and side cards
+      const stepX = (cardW * 0.5) + (cardW * sideScale * 0.5) + gap;
+      const n = carouselCards.length;
+
+      carouselCards.forEach((card, i) => {
+        card.style.width = `${cardW}px`;
+        card.style.height = `${cardH}px`;
+        card.classList.toggle('is-animating', animate);
+
+        let diff = i - state.carouselIdx;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+
+        const visualOffset = diff + (dragOffset / stepX);
+        const absOff = Math.abs(visualOffset);
+
+        const tx = visualOffset * stepX;
+        const scale = Math.max(0.76, 1 - Math.min(absOff, 1.4) * (1 - sideScale));
+        const opacity = absOff > 1.75 ? 0 : Math.max(0.42, 1 - absOff * 0.4);
+        const zIndex = Math.round(20 - absOff * 10);
+
+        card.style.zIndex = String(zIndex);
+        card.style.opacity = String(opacity);
+        card.style.pointerEvents = absOff > 1.5 ? 'none' : 'auto';
+        card.style.transform = `translate3d(calc(-50% + ${tx}px), -50%, 0) scale(${scale})`;
+      });
+
+      const current = carouselItems[state.carouselIdx];
+      if (current) {
+        carouselTitle.textContent = current.address;
+        carouselMeta.textContent = `${current.neighborhood} · ${current.price}`;
+      }
+
+      Array.from(carouselDots.children).forEach((dot, i) => {
+        const active = i === state.carouselIdx;
+        dot.style.width = active ? '22px' : '7px';
+        dot.style.backgroundColor = active ? '#B5765B' : 'rgba(26, 24, 22, 0.2)';
+      });
+    }
+
+    let lastDragDist = 0;
+
+    function bindCarouselGestures() {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+      let lockedHoriz = null;
+
+      function onStart(clientX, clientY) {
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        startTime = performance.now();
+        lastDragDist = 0;
+        lockedHoriz = null;
+      }
+
+      function onMove(clientX, clientY, e) {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (lockedHoriz === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          lockedHoriz = Math.abs(dx) > Math.abs(dy);
+        }
+        if (!lockedHoriz) return;
+        if (e && e.cancelable) e.preventDefault();
+        lastDragDist = dx;
+        layoutCarousel(dx, false);
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        const dt = Math.max(1, performance.now() - startTime);
+        const velocity = lastDragDist / dt;
+        const n = carouselItems.length;
+        if (lastDragDist < -48 || velocity < -0.35) {
+          state.carouselIdx = (state.carouselIdx + 1) % n;
+        } else if (lastDragDist > 48 || velocity > 0.35) {
+          state.carouselIdx = (state.carouselIdx - 1 + n) % n;
+        }
+        layoutCarousel(0, true);
+        setTimeout(() => { lastDragDist = 0; }, 60);
+      }
+
+      carouselStage.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY);
+      }, { passive: true });
+      carouselStage.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        onMove(t.clientX, t.clientY, e);
+      }, { passive: false });
+      carouselStage.addEventListener('touchend', onEnd);
+      carouselStage.addEventListener('touchcancel', onEnd);
+
+      carouselStage.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY, e));
+      window.addEventListener('mouseup', onEnd);
+    }
+
+    /* =========================================================
+       HOME PAGE LISTINGS (DESKTOP LEDGER + MOBILE CARDS)
+    ========================================================== */
+    function renderHomeListings() {
+      const active = getActiveProperties();
+      const ledgerList = document.getElementById('home-ledger-list');
+      const mobileCards = document.getElementById('home-mobile-cards');
+      const previewImg = document.getElementById('ledger-preview-img');
+      const previewNb = document.getElementById('ledger-preview-neighborhood');
+      const previewAddr = document.getElementById('ledger-preview-address');
+      const previewPrice = document.getElementById('ledger-preview-price');
+      const cursorPill = document.getElementById('ledger-cursor-pill');
+
+      ledgerList.innerHTML = active.map(prop => `
+        <button type="button" data-open-property="${prop.id}" class="ledger-row w-full text-left py-6 hairline-b flex items-center justify-between gap-4 group hover:pl-2 transition-all duration-300">
+          <div>
+            <div class="font-manrope font-semibold text-[22px] tracking-[-0.02em] text-ink group-hover:text-bronze transition-colors">${prop.address}</div>
+            <div class="mt-1.5 flex items-center gap-2.5 text-[14px] text-muted">
+              <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium ${getNeighborhoodPillClass(prop.neighborhood)}">${prop.neighborhood}</span>
+              <span>${prop.type} · ${prop.beds}</span>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-manrope font-semibold text-[20px] text-ink">${prop.price}</div>
+          </div>
+        </button>
+      `).join('');
+
+      ledgerList.querySelectorAll('.ledger-row').forEach((row) => {
+        const prop = getPropertyById(row.dataset.openProperty);
+        const activatePreview = () => {
+          if (!prop) return;
+          previewImg.style.opacity = '0.6';
+          setTimeout(() => {
+            previewImg.src = prop.photos[0];
+            previewNb.textContent = prop.neighborhood;
+            previewAddr.textContent = prop.address;
+            previewPrice.textContent = prop.price;
+            previewImg.style.opacity = '1';
+          }, 90);
+        };
+        row.addEventListener('mouseenter', () => {
+          activatePreview();
+          cursorPill.classList.add('active');
+        });
+        row.addEventListener('focus', activatePreview);
+        row.addEventListener('mouseleave', () => {
+          cursorPill.classList.remove('active');
+        });
+        row.addEventListener('mousemove', (e) => {
+          cursorPill.style.transform = `translate3d(${e.clientX + 16}px, ${e.clientY - 16}px, 0) scale(1)`;
+        });
+      });
+
+      mobileCards.innerHTML = active.map(prop => `
+        <article data-open-property="${prop.id}" class="reveal cursor-pointer rounded-[26px] bg-white border border-ink/8 p-3.5 hover:border-bronze/40 shadow-[0_8px_24px_rgba(45,36,28,0.04)] transition-all">
+          <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-surface">
+            <img src="${prop.photos[0]}" alt="${prop.address}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/800x600/F2ECE4/B5765B?text=${encodeURIComponent(prop.address)}'" />
+          </div>
+          <div class="px-1.5 pt-4 pb-1">
+            <h3 class="font-manrope font-semibold text-[22px] tracking-[-0.025em] text-ink">${prop.address}</h3>
+            <div class="mt-2">
+              <span class="inline-block px-3 py-1 rounded-full text-[12px] font-medium ${getNeighborhoodPillClass(prop.neighborhood)}">${prop.neighborhood}</span>
+            </div>
+            <div class="text-[14px] text-muted mt-2.5">${prop.type} · ${prop.beds}</div>
+            <div class="font-manrope font-semibold text-[20px] text-ink mt-1">${prop.price}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* =========================================================
+       NEIGHBORHOODS & MORNING GUIDES
+    ========================================================== */
+    function renderNeighborhoods() {
+      const grid = document.getElementById('neighborhoods-grid');
+      grid.innerHTML = LINDEN_DATA.neighborhoods.map(nb => `
+        <button type="button" data-neighborhood-guide="${nb.name}" class="reveal group relative aspect-[4/5] rounded-[26px] overflow-hidden bg-surface border border-ink/8 text-left shadow-md">
+          <img src="${nb.image}" alt="${nb.name}, Brooklyn" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" loading="lazy" onerror="this.src='https://placehold.co/800x1000/F2ECE4/B5765B?text=${encodeURIComponent(nb.name)}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10"></div>
+          <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-paper/90 backdrop-blur-md border border-white/40 text-[12px] font-medium text-ink shadow-xs">
+            ${nb.stat}
+          </div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <div class="font-manrope font-semibold text-[28px] leading-tight tracking-[-0.025em] text-white">${nb.name}</div>
+            <div class="text-[14px] text-white/85 mt-1.5 line-clamp-2">${nb.tagline}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openNeighborhoodGuide(name) {
+      const nb = LINDEN_DATA.neighborhoods.find(n => n.name === name) || LINDEN_DATA.neighborhoods[0];
+      const body = document.getElementById('neighborhood-modal-body');
+      body.innerHTML = `
+        <div class="pr-10">
+          <div class="font-mono text-[12px] uppercase tracking-wider text-bronze">Morning Guide · ${nb.stat}</div>
+          <h3 class="font-manrope font-semibold text-[30px] tracking-[-0.03em] text-ink mt-1">${nb.name}</h3>
+        </div>
+        <div class="mt-4 rounded-2xl bg-white border border-ink/10 p-4">
+          <svg class="w-full h-36 text-ink/15" viewBox="0 0 360 130" fill="none">
+            <path d="M10 35H350 M10 75H350 M10 110H350 M75 10V125 M180 10V125 M285 10V125" stroke="currentColor" stroke-width="1.2" />
+            <rect x="200" y="18" width="70" height="46" rx="8" fill="#89A894" fill-opacity="0.28" stroke="#89A894" stroke-opacity="0.7" />
+            <text x="214" y="45" fill="#466852" font-size="10" font-family="JetBrains Mono">PARK</text>
+            <circle cx="128" cy="75" r="6" fill="#B5765B" />
+            <circle cx="128" cy="75" r="14" stroke="#B5765B" stroke-opacity="0.35" />
+            <text x="86" y="102" fill="#1A1816" font-size="10" font-family="Manrope">${nb.name} Core</text>
+          </svg>
+        </div>
+        <p class="font-manrope text-[15px] leading-relaxed text-charcoal mt-4">${nb.morningNote}</p>
+        <div class="mt-5 space-y-2.5">
+          ${nb.facts.map(([k, v]) => `
+            <div class="rounded-2xl bg-white border border-ink/8 px-4 py-3">
+              <div class="text-[12px] font-mono text-bronze">${k}</div>
+              <div class="text-[14px] text-ink mt-0.5">${v}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="nb-filter-homes-btn" class="px-5 py-3 rounded-full bg-ink text-white text-[14px] font-semibold hover:bg-bronze transition-colors">
+            See ${nb.name} homes →
+          </button>
+        </div>
+      `;
+      document.getElementById('nb-filter-homes-btn').addEventListener('click', () => {
+        closeModal('neighborhood-modal');
+        openCatalog({ status: 'active', neighborhood: nb.name });
+      });
+      openModal('neighborhood-modal');
+    }
+
+    /* =========================================================
+       STATS VISUALS & SCROLL ANIMATIONS (38 HOUSES, BARS, DOTS, STAMPS)
+    ========================================================== */
+    function renderStatsVisuals() {
+      // 38 Houses Grid
+      const houses = document.getElementById('stat-houses-grid');
+      houses.innerHTML = Array.from({ length: 38 }).map((_, i) => `
+        <svg style="transition-delay:${i * 22}ms" class="stat-house w-4 h-4 ${i < 34 ? 'text-ink/85' : 'text-bronze'}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2.5L2.5 8.5V17.5H7.8V12.5H12.2V17.5H17.5V8.5L10 2.5Z"/>
+        </svg>
+      `).join('');
+
+      // 38-Dot Asking Price Scatter Plot
+      const dots = document.getElementById('stat-dots-plot');
+      const coords = [
+        [10,58],[16,66],[22,42],[25,52],[29,34],[32,68],[36,46],[39,58],[42,38],[45,62],
+        [48,48],[50,30],[52,55],[54,42],[56,66],[58,50],[60,36],[62,58],[64,45],[66,30],
+        [68,62],[70,48],[72,54],[74,38],[76,66],[78,44],[80,58],[82,34],[85,52],[88,60],
+        [44,72],[51,74],[59,24],[63,70],[71,26],[34,30],[47,22],[89,44]
+      ];
+      dots.innerHTML = coords.map(([x, y], i) => `
+        <span style="left:${x}%;top:${y}%;transition-delay:${i * 18}ms" class="stat-dot absolute w-2.5 h-2.5 rounded-full ${x >= 50 ? 'bg-bronze' : 'bg-ink/40'}"></span>
+      `).join('');
+
+      // 31 Approved Board Package Stamps
+      const stamps = document.getElementById('stat-stamps-grid');
+      stamps.innerHTML = Array.from({ length: 31 }).map((_, i) => `
+        <span style="transition-delay:${i * 24}ms" class="stat-stamp aspect-square rounded-[6px] ${i % 5 === 0 ? 'bg-bronze/85' : 'bg-ink/80'}"></span>
+      `).join('');
+    }
+
+    function animateStatCounter(el) {
+      if (!el || el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const duration = 900;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(eased * target);
+        el.textContent = `${val}${suffix}`;
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initStatsObserver() {
+      const cards = document.querySelectorAll('.stat-card');
+      if (!cards.length) return;
+      const triggerCard = (card) => {
+        if (card.classList.contains('in-view')) return;
+        card.classList.add('in-view');
+        const counter = card.querySelector('.stat-counter');
+        if (counter) animateStatCounter(counter);
+      };
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            triggerCard(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      cards.forEach(c => obs.observe(c));
+    }
+
+    /* =========================================================
+       RECENTLY SOLD HORIZONTAL RAIL
+    ========================================================== */
+    function renderRecentlySold() {
+      const rail = document.getElementById('recently-sold-rail');
+      const sold = getSoldProperties();
+      rail.innerHTML = sold.map(prop => `
+        <article data-open-property="${prop.id}" class="snap-start shrink-0 w-[calc(100vw-4.5rem)] max-w-[340px] sm:w-[330px] cursor-pointer group">
+          <div class="relative aspect-[4/5] rounded-[24px] overflow-hidden bg-surface border border-ink/8 shadow-sm">
+            <img src="${prop.photos[0]}" alt="${prop.address}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" loading="lazy" onerror="this.src='https://placehold.co/700x875/F2ECE4/B5765B?text=${encodeURIComponent(prop.address)}'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none"></div>
+            <span class="relative z-10 inline-block m-4 px-3.5 py-1.5 rounded-full bg-paper/90 backdrop-blur-md border border-white/40 text-[12px] font-medium text-ink shadow-xs">
+              ${prop.soldDays}
+            </span>
+          </div>
+          <div class="pt-3.5 px-1">
+            <h3 class="font-manrope font-semibold text-[21px] tracking-[-0.02em] text-ink group-hover:text-bronze transition-colors">${prop.address}</h3>
+            <p class="text-[14px] text-muted mt-0.5">Sold for ${prop.price} · ${prop.soldDate}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* =========================================================
+       VALUATION STUDIO INTERACTION
+    ========================================================== */
+    function initValuationStudio() {
+      const rangeDisplay = document.getElementById('val-range-display');
+      const compsNote = document.getElementById('val-comps-note');
+      const pills = document.querySelectorAll('.val-type-pill');
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const type = pill.dataset.valType;
+          const info = LINDEN_DATA.valuations[type];
+          if (!info) return;
+          pills.forEach(p => {
+            p.className = 'val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-surface text-charcoal border border-ink/8 hover:border-bronze/50 transition-colors';
+          });
+          pill.className = 'val-type-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-ink text-white transition-colors';
+          rangeDisplay.textContent = info.range;
+          compsNote.textContent = info.note;
+        });
+      });
+
+      const form = document.getElementById('valuation-form');
+      const feedback = document.getElementById('valuation-feedback');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const address = document.getElementById('val-address').value.trim();
+        feedback.textContent = `Got it — Clara will prepare recent comps for ${address} and send your range within two days.`;
+        feedback.classList.remove('hidden');
+        form.reset();
+        showToast('Valuation request received');
+      });
+    }
+
+    /* =========================================================
+       DEDICATED FULL-PAGE "HOMES FOR SALE" CATALOG VIEW
+    ========================================================== */
+    const catalogView = document.getElementById('homes-catalog-view');
+    const catalogFilterBtn = document.getElementById('catalog-filter-btn');
+    const catalogFilterMenu = document.getElementById('catalog-filter-menu');
+    const catalogFilterChevron = document.getElementById('catalog-filter-chevron');
+    const catalogFilterLabel = document.getElementById('catalog-filter-label');
+    const catalogSearchInput = document.getElementById('catalog-search-input');
+    const catalogSearchClear = document.getElementById('catalog-search-clear');
+
+    function toggleCatalogFilter(forceState = null) {
+      const open = forceState !== null ? forceState : !catalogFilterMenu.classList.contains('open');
+      catalogFilterMenu.classList.toggle('open', open);
+      catalogFilterBtn.setAttribute('aria-expanded', String(open));
+      catalogFilterChevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+
+    catalogFilterBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCatalogFilter();
+    });
+
+    function openCatalog({ status = 'active', neighborhood = 'All' } = {}) {
+      toggleMobileMenu(false);
+      closePropertyPage(false);
+      state.catalogStatus = status;
+      state.catalogNeighborhood = neighborhood;
+      state.catalogQuery = '';
+      catalogSearchInput.value = '';
+      catalogSearchClear.classList.add('hidden');
+      syncCatalogControlsUI();
+      renderCatalogGrid();
+      catalogView.classList.add('open');
+      catalogView.setAttribute('aria-hidden', 'false');
+      catalogView.scrollTop = 0;
+      updateScrollProgress(catalogView);
+      syncBodyScrollLock();
+    }
+
+    function closeCatalog() {
+      toggleCatalogFilter(false);
+      catalogView.classList.remove('open');
+      catalogView.setAttribute('aria-hidden', 'true');
+      updateScrollProgress();
+      syncBodyScrollLock();
+    }
+
+    document.getElementById('catalog-back-btn').addEventListener('click', closeCatalog);
+
+    function syncCatalogControlsUI() {
+      const heading = document.getElementById('catalog-heading');
+      if (heading) {
+        heading.innerHTML = state.catalogStatus === 'active'
+          ? 'Homes for <span class="font-serif italic font-normal text-bronze">sale</span>'
+          : 'Recently <span class="font-serif italic font-normal text-bronze">sold</span>';
+      }
+
+      const statusTrack = document.getElementById('catalog-status-track');
+      if (statusTrack) {
+        statusTrack.classList.toggle('is-sold', state.catalogStatus === 'sold');
+      }
+
+      document.querySelectorAll('.catalog-status-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.catalogStatus === state.catalogStatus);
+      });
+
+      catalogFilterLabel.textContent = state.catalogNeighborhood === 'All'
+        ? 'All neighborhoods'
+        : state.catalogNeighborhood;
+
+      document.querySelectorAll('.catalog-nb-opt').forEach(opt => {
+        const active = opt.dataset.catalogNeighborhood === state.catalogNeighborhood;
+        opt.classList.toggle('text-ink', active);
+        opt.classList.toggle('font-medium', active);
+        opt.classList.toggle('text-charcoal', !active);
+        opt.querySelector('.check-mark').style.opacity = active ? '1' : '0';
+      });
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('catalog-count');
+      const q = state.catalogQuery.trim().toLowerCase();
+
+      const filtered = LINDEN_DATA.properties.filter(p => {
+        if (p.status !== state.catalogStatus) return false;
+        if (state.catalogNeighborhood !== 'All' && p.neighborhood !== state.catalogNeighborhood) return false;
+        if (q) {
+          const hay = `${p.address} ${p.neighborhood} ${p.type} ${p.fullType} ${p.beds}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 rounded-[24px] bg-white border border-ink/8 p-10 text-center">
+            <div class="text-[18px] font-semibold text-ink">No matching homes right now</div>
+            <p class="text-[14px] text-muted mt-1.5">Try clearing your search or switching neighborhoods.</p>
+            <button type="button" id="catalog-reset-btn" class="mt-4 px-5 py-2.5 rounded-full bg-ink text-white text-[14px] font-semibold">
+              Reset filters
+            </button>
+          </div>
+        `;
+        document.getElementById('catalog-reset-btn').addEventListener('click', () => {
+          state.catalogNeighborhood = 'All';
+          state.catalogQuery = '';
+          catalogSearchInput.value = '';
+          catalogSearchClear.classList.add('hidden');
+          syncCatalogControlsUI();
+          renderCatalogGrid();
+        });
+        return;
+      }
+
+      grid.innerHTML = filtered.map((prop, idx) => `
+        <article data-open-property="${prop.id}" style="animation-delay:${Math.min(idx * 35, 140)}ms" class="catalog-card-enter group cursor-pointer rounded-[26px] bg-white border border-ink/8 overflow-hidden hover:border-bronze/50 shadow-[0_8px_24px_rgba(45,36,28,0.04)] transition-all">
+          <div class="relative aspect-[16/11] overflow-hidden bg-surface">
+            <img src="${prop.photos[0]}" alt="${prop.address}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" loading="lazy" onerror="this.src='https://placehold.co/900x620/F2ECE4/B5765B?text=${encodeURIComponent(prop.address)}'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none"></div>
+            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-paper/92 backdrop-blur-md border border-white/50 text-[12px] font-medium text-ink shadow-xs">
+              ${prop.neighborhood}
+            </span>
+            ${prop.soldDays ? `<span class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-blush text-ink text-[12px] font-semibold shadow-xs">${prop.soldDays}</span>` : ''}
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="font-manrope font-semibold text-[23px] tracking-[-0.025em] text-ink group-hover:text-bronze transition-colors">${prop.address}</h2>
+            </div>
+            <div class="font-manrope font-semibold text-[20px] text-bronze mt-1">${prop.price}</div>
+            <div class="text-[14px] text-charcoal mt-2">${prop.type} · ${prop.beds} · ${prop.baths} · ${prop.sqft}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.catalog-status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextStatus = btn.dataset.catalogStatus;
+        if (state.catalogStatus === nextStatus) return;
+        state.catalogStatus = nextStatus;
+        syncCatalogControlsUI();
+        requestAnimationFrame(() => renderCatalogGrid());
+      });
+    });
+
+    document.querySelectorAll('.catalog-nb-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        state.catalogNeighborhood = opt.dataset.catalogNeighborhood;
+        toggleCatalogFilter(false);
+        syncCatalogControlsUI();
+        renderCatalogGrid();
+      });
+    });
+
+    catalogSearchInput.addEventListener('input', (e) => {
+      state.catalogQuery = e.target.value;
+      catalogSearchClear.classList.toggle('hidden', !state.catalogQuery.length);
+      renderCatalogGrid();
+    });
+
+    catalogSearchClear.addEventListener('click', () => {
+      state.catalogQuery = '';
+      catalogSearchInput.value = '';
+      catalogSearchClear.classList.add('hidden');
+      renderCatalogGrid();
+      catalogSearchInput.focus();
+    });
+
+    /* =========================================================
+       FULL-PAGE PROPERTY DETAIL VIEW (PRICE UNDER PHOTOS + WHATSAPP FORM)
+    ========================================================== */
+    const propertyView = document.getElementById('property-page-view');
+    const propertyContent = document.getElementById('property-page-content');
+
+    function openPropertyPage(id) {
+      const prop = getPropertyById(id);
+      if (!prop) return;
+      state.activePropertyId = id;
+      toggleMobileMenu(false);
+
+      const imgs = prop.photos;
+      const nearby = LINDEN_DATA.properties.filter(p => p.id !== prop.id).slice(0, 3);
+
+      propertyContent.innerHTML = `
+        <!-- Top Nav Bar -->
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <button type="button" id="prop-back-btn" class="inline-flex items-center gap-2 text-[14px] font-medium text-muted hover:text-ink transition-colors">
+            <span aria-hidden="true">←</span>
+            <span>All homes for sale</span>
+          </button>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class="mb-6">
+          <h1 class="font-manrope font-semibold text-[34px] sm:text-[46px] leading-[1.04] tracking-[-0.035em] text-ink">
+            ${prop.address}
+          </h1>
+          <p class="font-manrope text-[16px] text-muted mt-2">
+            ${prop.neighborhood} · ${prop.fullType} · ${prop.beds} · ${prop.baths} · ${prop.sqft}
+          </p>
+        </div>
+
+        <!-- Clickable 1 + 4 Photo Mosaic -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <button type="button" data-open-lightbox="0" class="md:col-span-7 relative aspect-[4/3] md:aspect-auto md:h-full rounded-[22px] overflow-hidden bg-surface border border-ink/8 group focus:outline-none">
+            <img src="${imgs[0]}" alt="${prop.address} main photograph" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" onerror="this.src='https://placehold.co/1000x750/F2ECE4/B5765B?text=${encodeURIComponent(prop.address)}'" />
+          </button>
+          <div class="md:col-span-5 grid grid-cols-2 gap-3">
+            ${imgs.slice(1, 5).map((src, idx) => `
+              <button type="button" data-open-lightbox="${idx + 1}" class="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-surface border border-ink/8 group focus:outline-none">
+                <img src="${src}" alt="${prop.address} view ${idx + 2}" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/F2ECE4/B5765B?text=Photo+${idx + 2}'" />
+                ${idx === 3 ? `<span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-paper/92 backdrop-blur-md border border-white/50 text-[12px] font-medium text-ink shadow-xs">All ${imgs.length} photos</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Price Directly Beneath Photos -->
+        <div class="mt-6 pt-5 pb-6 hairline-t hairline-b flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-[12px] uppercase tracking-wider text-muted">${prop.status === 'sold' ? 'Sold price' : 'Asking price'}</div>
+            <div class="font-manrope font-semibold text-[36px] sm:text-[42px] leading-none tracking-[-0.035em] text-ink mt-1.5">${prop.price}</div>
+          </div>
+        </div>
+
+        <!-- 2x2 Apple-Inspired Property Details Cards (Compact Rounded Rectangles) -->
+        <div class="prop-details-surface mt-6 p-2.5 sm:p-4">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <!-- Card 1: Interior Area -->
+            <div class="prop-detail-card px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col justify-between" style="animation-delay: 40ms;">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-manrope text-[12px] sm:text-[13px] font-medium tracking-[-0.01em] text-[#777777] whitespace-nowrap">Interior Area</span>
+                <svg class="prop-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+              </div>
+              <div class="font-manrope font-semibold text-[17px] min-[390px]:text-[19px] sm:text-[26px] lg:text-[28px] leading-[1.15] tracking-[-0.025em] text-[#171717] mt-2.5 sm:mt-3.5 whitespace-nowrap">
+                ${prop.sqft}
+              </div>
+            </div>
+
+            <!-- Card 2: Lot -->
+            <div class="prop-detail-card px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col justify-between" style="animation-delay: 95ms;">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-manrope text-[12px] sm:text-[13px] font-medium tracking-[-0.01em] text-[#777777] whitespace-nowrap">Lot</span>
+                <svg class="prop-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+                  <path d="m14.5 12.5 2-2" />
+                  <path d="m11.5 9.5 2-2" />
+                  <path d="m8.5 6.5 2-2" />
+                  <path d="m17.5 15.5 2-2" />
+                </svg>
+              </div>
+              <div class="font-manrope font-semibold text-[17px] min-[390px]:text-[19px] sm:text-[26px] lg:text-[28px] leading-[1.15] tracking-[-0.025em] text-[#171717] mt-2.5 sm:mt-3.5 whitespace-nowrap">
+                20 × 100 ft
+              </div>
+            </div>
+
+            <!-- Card 3: Natural Light -->
+            <div class="prop-detail-card px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col justify-between" style="animation-delay: 150ms;">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-manrope text-[12px] sm:text-[13px] font-medium tracking-[-0.01em] text-[#777777] whitespace-nowrap">Natural Light</span>
+                <svg class="prop-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              </div>
+              <div class="font-manrope font-semibold text-[17px] min-[390px]:text-[19px] sm:text-[26px] lg:text-[28px] leading-[1.15] tracking-[-0.025em] text-[#171717] mt-2.5 sm:mt-3.5 whitespace-nowrap">
+                South garden
+              </div>
+            </div>
+
+            <!-- Card 4: Heating -->
+            <div class="prop-detail-card px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col justify-between" style="animation-delay: 205ms;">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-manrope text-[12px] sm:text-[13px] font-medium tracking-[-0.01em] text-[#777777] whitespace-nowrap">Heating</span>
+                <svg class="prop-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                </svg>
+              </div>
+              <div class="font-manrope font-semibold text-[17px] min-[390px]:text-[19px] sm:text-[26px] lg:text-[28px] leading-[1.15] tracking-[-0.025em] text-[#171717] mt-2.5 sm:mt-3.5 whitespace-nowrap">
+                Gas, 2021
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Body + Sticky WhatsApp Enquiry Column -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-7 space-y-10">
+            <!-- About the Home -->
+            <div>
+              <h2 class="font-manrope font-semibold text-[24px] tracking-[-0.025em] text-ink">About the home</h2>
+              <p class="font-manrope text-[16px] leading-[1.7] text-charcoal mt-3">${prop.summary}</p>
+            </div>
+
+            <!-- Honest Broker Notes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-[22px] bg-sageSoft border border-sage/35 p-5">
+                <div class="font-mono text-[12px] uppercase tracking-wider text-[#466852]">What I love</div>
+                <ul class="mt-3 space-y-2.5 text-[14px] leading-relaxed text-charcoal">
+                  ${prop.loves.map(item => `<li class="flex gap-2"><span class="text-[#466852]">•</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-[22px] bg-blushSoft border border-blush p-5">
+                <div class="font-mono text-[12px] uppercase tracking-wider text-bronze">What to know</div>
+                <ul class="mt-3 space-y-2.5 text-[14px] leading-relaxed text-charcoal">
+                  ${prop.knows.map(item => `<li class="flex gap-2"><span class="text-bronze">•</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive Tabbed Floor Plan -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 class="font-manrope font-semibold text-[24px] tracking-[-0.025em] text-ink">Floor plan</h2>
+                <div class="flex flex-wrap gap-2" id="floorplan-tabs">
+                  ${prop.floors.map((fl, i) => `
+                    <button type="button" data-floor-idx="${i}" class="floor-tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors ${i === 0 ? 'bg-ink text-white' : 'bg-white border border-ink/10 text-charcoal hover:border-bronze/50'}">
+                      ${fl.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div id="floorplan-canvas" class="rounded-[24px] bg-white border border-ink/8 p-5"></div>
+            </div>
+
+            <!-- On the Block Map -->
+            <div>
+              <h2 class="font-manrope font-semibold text-[24px] tracking-[-0.025em] text-ink mb-4">On the block</h2>
+              <div class="rounded-[24px] bg-white border border-ink/8 p-5">
+                <svg class="w-full h-40 text-ink/15" viewBox="0 0 440 150" fill="none">
+                  <path d="M12 40H428 M12 86H428 M12 128H428 M92 10V140 M220 10V140 M348 10V140" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="242" y="18" width="90" height="54" rx="10" fill="#89A894" fill-opacity="0.26" stroke="#89A894" stroke-opacity="0.65" />
+                  <text x="260" y="49" fill="#466852" font-size="11" font-family="JetBrains Mono">GREENSPACE</text>
+                  <circle cx="164" cy="86" r="7" fill="#B5765B" />
+                  <circle cx="164" cy="86" r="16" stroke="#B5765B" stroke-opacity="0.35" />
+                  <text x="108" y="114" fill="#1A1816" font-size="11" font-family="Manrope">${prop.address}</text>
+                </svg>
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${prop.walkTimes.map(([place, mins]) => `
+                    <div class="flex items-center justify-between rounded-xl bg-paper border border-ink/6 px-3.5 py-2.5 text-[14px]">
+                      <span class="text-charcoal">${place}</span>
+                      <span class="font-mono text-[12px] text-bronze font-medium">${mins}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Preformatted WhatsApp Enquiry Card -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="rounded-[26px] bg-white border border-ink/10 p-6 shadow-[0_20px_50px_rgba(45,36,28,0.08)]">
+              <h2 class="font-manrope font-semibold text-[25px] tracking-[-0.025em] text-ink">Enquire on WhatsApp</h2>
+              <p class="text-[14px] text-muted mt-1 leading-relaxed">
+                Send your details and this home’s name will be attached automatically in WhatsApp.
+              </p>
+
+              <!-- Property Name Auto-Badge -->
+              <div class="mt-4 rounded-2xl bg-blushSoft border border-blush px-4 py-3">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-bronze">Enquiring about</div>
+                <div class="text-[14px] font-semibold text-ink mt-0.5">${prop.address} · ${prop.price}</div>
+              </div>
+
+              <form id="prop-whatsapp-form" class="mt-4 space-y-3">
+                <input type="text" id="prop-wa-name" required placeholder="Your Name" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+                <input type="tel" id="prop-wa-phone" required placeholder="Phone Number" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+                <input type="email" id="prop-wa-email" required placeholder="Email Address" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px]" />
+                <textarea id="prop-wa-note" rows="2" placeholder="Optional note or preferred time" class="pastel-input w-full rounded-2xl px-4 py-3 text-[15px] resize-none"></textarea>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-white font-semibold text-[15px] hover:bg-bronze transition-colors flex items-center justify-center gap-2">
+                  <span>Send enquiry on WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </form>
+
+              <div id="prop-wa-confirm" class="hidden mt-3 rounded-2xl bg-sageSoft border border-sage/40 px-4 py-2.5 text-[13px] text-ink">
+                Preformatted WhatsApp message ready for ${prop.address}.
+              </div>
+
+              <a href="tel:+17185550192" class="mt-4 flex items-center justify-between rounded-2xl bg-paper border border-ink/8 px-4 py-3.5 hover:border-bronze/40 transition-colors">
+                <div>
+                  <div class="text-[12px] text-muted">Prefer to talk?</div>
+                  <div class="text-[15px] font-semibold text-ink">(718) 555-0192</div>
+                </div>
+                <span class="w-10 h-10 rounded-full bg-blush text-ink flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- More Homes Nearby -->
+        <div class="mt-14 pt-10 hairline-t">
+          <h2 class="font-manrope font-semibold text-[26px] tracking-[-0.025em] text-ink mb-5">More homes nearby</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${nearby.map(n => `
+              <button type="button" data-open-property="${n.id}" class="text-left rounded-[22px] bg-white border border-ink/8 p-3 hover:border-bronze/50 transition-colors group">
+                <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface">
+                  <img src="${n.photos[0]}" alt="${n.address}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" onerror="this.src='https://placehold.co/600x450/F2ECE4/B5765B?text=${encodeURIComponent(n.address)}'" />
+                </div>
+                <div class="pt-3 px-1">
+                  <div class="font-semibold text-[16px] text-ink group-hover:text-bronze transition-colors">${n.address}</div>
+                  <div class="text-[13px] text-muted mt-0.5">${n.neighborhood} · ${n.price}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Bind Property Page Controls
+      document.getElementById('prop-back-btn').addEventListener('click', () => {
+        if (catalogView.classList.contains('open')) {
+          closePropertyPage(true);
+        } else {
+          openCatalog({ status: prop.status, neighborhood: 'All' });
+        }
+      });
+
+      // Floor Plan Renderer
+      function renderFloor(idx) {
+        const floor = prop.floors[idx] || prop.floors[0];
+        const canvas = document.getElementById('floorplan-canvas');
+        canvas.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            ${floor.rooms.map(([room, dim]) => `
+              <div class="rounded-2xl border border-dashed border-ink/18 bg-paper p-4 flex flex-col justify-between min-h-[86px]">
+                <span class="text-[14px] font-medium text-ink">${room}</span>
+                <span class="font-mono text-[12px] text-bronze mt-2">${dim}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      renderFloor(0);
+
+      propertyContent.querySelectorAll('.floor-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          propertyContent.querySelectorAll('.floor-tab-btn').forEach(b => {
+            b.className = 'floor-tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors bg-white border border-ink/10 text-charcoal hover:border-bronze/50';
+          });
+          btn.className = 'floor-tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors bg-ink text-white';
+          renderFloor(parseInt(btn.dataset.floorIdx, 10));
+        });
+      });
+
+      // Clickable Photos -> Open Lightbox
+      propertyContent.querySelectorAll('[data-open-lightbox]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.openLightbox, 10) || 0;
+          openPhotoLightbox(prop.photos, prop.address, idx);
+        });
+      });
+
+      // Property WhatsApp Form
+      document.getElementById('prop-whatsapp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendWhatsAppEnquiry({
+          name: document.getElementById('prop-wa-name').value.trim(),
+          phone: document.getElementById('prop-wa-phone').value.trim(),
+          email: document.getElementById('prop-wa-email').value.trim(),
+          note: document.getElementById('prop-wa-note').value,
+          property: prop
+        });
+        document.getElementById('prop-wa-confirm').classList.remove('hidden');
+      });
+
+      propertyView.classList.add('open');
+      propertyView.setAttribute('aria-hidden', 'false');
+      propertyView.scrollTop = 0;
+      updateScrollProgress(propertyView);
+      syncBodyScrollLock();
+    }
+
+    function closePropertyPage(syncScroll = true) {
+      propertyView.classList.remove('open');
+      propertyView.setAttribute('aria-hidden', 'true');
+      state.activePropertyId = null;
+      if (syncScroll) {
+        if (catalogView.classList.contains('open')) {
+          updateScrollProgress(catalogView);
+        } else {
+          updateScrollProgress();
+        }
+        syncBodyScrollLock();
+      }
+    }
+
+    /* =========================================================
+       1:1 HAND-SLIDABLE FULL-SCREEN PHOTO LIGHTBOX
+    ========================================================== */
+    const lightbox = document.getElementById('photo-lightbox');
+    const lightboxStage = document.getElementById('lightbox-stage');
+    const lightboxTrack = document.getElementById('lightbox-track');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxThumbs = document.getElementById('lightbox-thumbs');
+    const lightboxDots = document.getElementById('lightbox-dots');
+
+    function openPhotoLightbox(photos, address, startIdx = 0) {
+      state.lightboxPhotos = photos;
+      state.lightboxAddress = address;
+      state.lightboxIdx = startIdx;
+
+      lightboxTrack.innerHTML = photos.map((src, i) => `
+        <div class="lightbox-slide">
+          <img src="${src}" alt="${address} photo ${i + 1}" draggable="false" onerror="this.src='https://placehold.co/1200x900/F2ECE4/B5765B?text=${encodeURIComponent(address)}'" />
+        </div>
+      `).join('');
+
+      lightboxThumbs.innerHTML = photos.map((src, i) => `
+        <button type="button" data-lb-jump="${i}" class="lb-thumb w-14 h-10 rounded-lg overflow-hidden border-2 transition-all shrink-0">
+          <img src="${src}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      lightboxDots.innerHTML = photos.map((_, i) => `
+        <button type="button" data-lb-jump="${i}" class="lb-dot h-1.5 rounded-full transition-all duration-300" aria-label="Photo ${i + 1}"></button>
+      `).join('');
+
+      lightbox.querySelectorAll('[data-lb-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lightboxIdx = parseInt(btn.dataset.lbJump, 10);
+          updateLightboxUI(0, true);
+        });
+      });
+
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      updateLightboxUI(0, false);
+      syncBodyScrollLock();
+    }
+
+    function closePhotoLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
+    }
+
+    function updateLightboxUI(dragPx = 0, animate = true) {
+      const total = state.lightboxPhotos.length;
+      if (!total) return;
+      lightboxTrack.classList.toggle('is-animating', animate);
+      lightboxTrack.style.transform = `translate3d(calc(${-state.lightboxIdx * 100}% + ${dragPx}px), 0, 0)`;
+      lightboxCounter.textContent = `${state.lightboxIdx + 1} / ${total} · ${state.lightboxAddress}`;
+
+      lightboxThumbs.querySelectorAll('.lb-thumb').forEach((t, i) => {
+        const active = i === state.lightboxIdx;
+        t.style.borderColor = active ? '#ECCAB8' : 'rgba(255,255,255,0.16)';
+        t.style.opacity = active ? '1' : '0.45';
+      });
+      lightboxDots.querySelectorAll('.lb-dot').forEach((d, i) => {
+        const active = i === state.lightboxIdx;
+        d.style.width = active ? '18px' : '6px';
+        d.style.backgroundColor = active ? '#ECCAB8' : 'rgba(255,255,255,0.3)';
+      });
+    }
+
+    function stepLightbox(delta) {
+      const total = state.lightboxPhotos.length;
+      if (!total) return;
+      state.lightboxIdx = (state.lightboxIdx + delta + total) % total;
+      updateLightboxUI(0, true);
+    }
+
+    document.getElementById('lightbox-close-btn').addEventListener('click', closePhotoLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+
+    // Lightbox Touch & Mouse 1:1 Drag Swipe
+    (function bindLightboxSwipe() {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let startTime = 0;
+      let horizLock = null;
+
+      function start(x, y) {
+        if (!lightbox.classList.contains('open')) return;
+        dragging = true;
+        startX = x;
+        startY = y;
+        dx = 0;
+        startTime = performance.now();
+        horizLock = null;
+      }
+      function move(x, y, e) {
+        if (!dragging) return;
+        const curDx = x - startX;
+        const curDy = y - startY;
+        if (horizLock === null && (Math.abs(curDx) > 6 || Math.abs(curDy) > 6)) {
+          horizLock = Math.abs(curDx) > Math.abs(curDy);
+        }
+        if (!horizLock) return;
+        if (e && e.cancelable) e.preventDefault();
+        dx = curDx;
+        updateLightboxUI(dx, false);
+      }
+      function end() {
+        if (!dragging) return;
+        dragging = false;
+        const dt = Math.max(1, performance.now() - startTime);
+        const velocity = dx / dt;
+        const total = state.lightboxPhotos.length;
+        if ((dx < -50 || velocity < -0.35) && state.lightboxIdx < total - 1) {
+          state.lightboxIdx += 1;
+        } else if ((dx > 50 || velocity > 0.35) && state.lightboxIdx > 0) {
+          state.lightboxIdx -= 1;
+        }
+        updateLightboxUI(0, true);
+      }
+
+      lightboxStage.addEventListener('touchstart', e => start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      lightboxStage.addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+      lightboxStage.addEventListener('touchend', end);
+      lightboxStage.addEventListener('touchcancel', end);
+
+      lightboxStage.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => move(e.clientX, e.clientY, e));
+      window.addEventListener('mouseup', end);
+    })();
+
+    /* =========================================================
+       MODALS (ABOUT, NEIGHBORHOOD, WHATSAPP ENQUIRY)
+    ========================================================== */
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      toggleMobileMenu(false);
+      m.classList.add('open');
+      m.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
+    }
+
+    function openEnquiryModal() {
+      const badge = document.getElementById('modal-property-badge');
+      const nameEl = document.getElementById('modal-property-name');
+      const prop = state.activePropertyId ? getPropertyById(state.activePropertyId) : null;
+      if (prop) {
+        badge.classList.remove('hidden');
+        nameEl.textContent = `${prop.address} · ${prop.price}`;
+      } else {
+        badge.classList.add('hidden');
+      }
+      openModal('enquiry-modal');
+    }
+
+    document.getElementById('modal-whatsapp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prop = state.activePropertyId ? getPropertyById(state.activePropertyId) : null;
+      sendWhatsAppEnquiry({
+        name: document.getElementById('modal-wa-name').value.trim(),
+        phone: document.getElementById('modal-wa-phone').value.trim(),
+        email: document.getElementById('modal-wa-email').value.trim(),
+        note: document.getElementById('modal-wa-note').value,
+        property: prop
+      });
+      closeModal('enquiry-modal');
+      e.target.reset();
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal && modal.id !== 'photo-lightbox') {
+          closeModal(modal.id);
+        }
+      });
+    });
+
+    /* =========================================================
+       GLOBAL DELEGATED CLICK & KEYBOARD HANDLERS
+    ========================================================== */
+    document.addEventListener('click', (e) => {
+      const openPropEl = e.target.closest('[data-open-property]');
+      if (openPropEl) {
+        openPropertyPage(openPropEl.dataset.openProperty);
+        return;
+      }
+
+      const nbGuideEl = e.target.closest('[data-neighborhood-guide]');
+      if (nbGuideEl) {
+        toggleDesktopNbDropdown(false);
+        openNeighborhoodGuide(nbGuideEl.dataset.neighborhoodGuide);
+        return;
+      }
+
+      const closeModalEl = e.target.closest('[data-close-modal]');
+      if (closeModalEl) {
+        closeModal(closeModalEl.dataset.closeModal);
+        return;
+      }
+
+      const copyEmailEl = e.target.closest('[data-copy-email]');
+      if (copyEmailEl) {
+        copyTextToClipboard('hello@lindenhomes.com', 'hello@lindenhomes.com copied');
+        return;
+      }
+
+      const scrollEl = e.target.closest('[data-scroll-target]');
+      if (scrollEl) {
+        toggleMobileMenu(false);
+        closePropertyPage(false);
+        closeCatalog();
+        const target = document.querySelector(scrollEl.dataset.scrollTarget);
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const act = actionEl.dataset.action;
+        if (act === 'open-catalog') openCatalog({ status: 'active', neighborhood: 'All' });
+        if (act === 'open-catalog-sold') openCatalog({ status: 'sold', neighborhood: 'All' });
+        if (act === 'open-about') openModal('about-modal');
+        if (act === 'open-enquiry') openEnquiryModal();
+      }
+    });
+
+    document.getElementById('brand-home-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleMobileMenu(false);
+      closePropertyPage(false);
+      closeCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closePhotoLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        return;
+      }
+      if (e.key === 'Escape') {
+        const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open')).filter(m => m.id !== 'photo-lightbox');
+        if (openModals.length) {
+          openModals.forEach(m => closeModal(m.id));
+        } else if (mobileMenu.classList.contains('open')) {
+          toggleMobileMenu(false);
+        } else if (propertyView.classList.contains('open')) {
+          closePropertyPage(true);
+        } else if (catalogView.classList.contains('open')) {
+          closeCatalog();
+        }
+      }
+    });
+
+    /* =========================================================
+       SCROLL REVEAL & EDITORIAL INK HIGHLIGHT OBSERVER
+    ========================================================== */
+    function initRevealObserver() {
+      const reveals = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => obs.observe(el));
+
+      const storyEl = document.querySelector('.story-highlight');
+      if (storyEl) {
+        const sObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              storyEl.classList.add('lit');
+              sObs.unobserve(storyEl);
+            }
+          });
+        }, { threshold: 0.25 });
+        sObs.observe(storyEl);
+      }
+
+      // Desktop Hero Clip-Path Stagger
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.hero-clip').forEach(el => el.classList.add('revealed'));
+      });
+    }
+
+    /* =========================================================
+       BOOT APPLICATION
+    ========================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroCarousel();
+      renderHomeListings();
+      renderNeighborhoods();
+      renderStatsVisuals();
+      initStatsObserver();
+      renderRecentlySold();
+      initValuationStudio();
+      initRevealObserver();
+      updateScrollProgress();
+    });
+  </script>
+</body>
+</html>
